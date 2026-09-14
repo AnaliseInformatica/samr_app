@@ -1,10 +1,15 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AuthService from "../services/auth.service";
+import PreSignInDTO from "../types/auth/pre-sign-in-dto";
+import RequestSignInDTO from "../types/auth/request-sing-in.dto";
 
 const Login: React.FC = () => {
+  const navigate = useNavigate();
   const [sentAccessCode, setSentAccessCode] = useState<boolean>(false);
-  const [formData, setFormData] = useState({
-    userName: "",
-    accessCode: "",
+  const [formData, setFormData] = useState<RequestSignInDTO>({
+    email: "",
+    code: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -16,9 +21,21 @@ const Login: React.FC = () => {
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
-    if (formData.accessCode) {
+    if (formData.code) {
+      await AuthService.singIn(formData)
+        .then((response) => {
+          window.electron.set_token(response.data.token);
+          navigate("/");
+        })
+        .catch((error) => console.log(error));
     } else {
-      setSentAccessCode(true);
+      const data: PreSignInDTO = {
+        email: formData.email,
+      };
+
+      await AuthService.sendCode(data)
+        .then(() => setSentAccessCode(true))
+        .catch((error) => console.log(error));
     }
   };
 
@@ -63,9 +80,9 @@ const Login: React.FC = () => {
                   ></rect>
                 </svg>
                 <input
-                  name="userName"
+                  name="email"
                   type="email"
-                  value={formData.userName}
+                  value={formData.email}
                   onChange={handleChange}
                   className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 c1rxl9fw c13azrqf c1hhqcpg c136rrbc cwxgsz ctsx64m chs410s ck9e0qn c1htkds2 c1s9x3f0"
                 />
@@ -104,9 +121,9 @@ const Login: React.FC = () => {
                     ></path>
                   </svg>
                   <input
-                    name="accessCode"
+                    name="code"
                     type="text"
-                    value={formData.accessCode}
+                    value={formData.code}
                     onChange={handleChange}
                     className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 c1rxl9fw c13azrqf c1hhqcpg c136rrbc cwxgsz ctsx64m chs410s ck9e0qn c1htkds2 c1s9x3f0"
                   />
