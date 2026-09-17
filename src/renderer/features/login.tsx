@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useConfirmationModalContext } from "../confirmation.modal";
 import AuthService from "../services/auth.service";
 import PreSignInDTO from "../types/auth/pre-sign-in-dto";
 import RequestSignInDTO from "../types/auth/request-sing-in.dto";
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
+  const handleConfirmation = useConfirmationModalContext();
+
   const [sentAccessCode, setSentAccessCode] = useState<boolean>(false);
   const [formData, setFormData] = useState<RequestSignInDTO>({
     email: "",
@@ -27,7 +30,14 @@ const Login: React.FC = () => {
           window.electron.set_token(response.data.token);
           navigate("/");
         })
-        .catch((error) => console.log(error));
+        .catch((error) =>
+          handleConfirmation({
+            title: "Erro",
+            description: `${error.response?.data?.message ?? error}`,
+            onClick: () => navigate(0),
+            onClose: () => navigate(0),
+          }),
+        );
     } else {
       const data: PreSignInDTO = {
         email: formData.email,
@@ -35,7 +45,14 @@ const Login: React.FC = () => {
 
       await AuthService.sendCode(data)
         .then(() => setSentAccessCode(true))
-        .catch((error) => console.log(error));
+        .catch((error) =>
+          handleConfirmation({
+            title: "Erro",
+            description: `${error.response?.data?.message ?? error}`,
+            onClick: () => navigate(0),
+            onClose: () => navigate(0),
+          }),
+        );
     }
   };
 

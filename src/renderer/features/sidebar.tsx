@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
+import SARM_logo from "../../assets/SAMR_logo.jpg";
 
 const Sidebar: React.FC = () => {
   return (
     <nav className="w-element cmd2wlk c1bscqbg chckrb8 csb2mrn c1o7ok59 cxfmyo2 cakzhz0 c1w5x8nr c13dapof c17jjolh ck45yt2 crhhkps">
       <div className="w-element cxfmyo2 cakzhz0 c1inbx50 c10hqv7b">
         <div className="w-element cxfmyo2 c1duku8a c1aly4eg">
+          <img
+            className="w-image c13yw1pd cp57iwu cwl5cql c7w10vj c1fo8f1m"
+            src={SARM_logo}
+            alt="logo"
+          />
           <p className="w-element cwl5cql c1e6jxa czii5ua cvbndys c1ecb946">
             Sistema Automatizado de Mensagens de Rotina
           </p>
@@ -12,7 +18,7 @@ const Sidebar: React.FC = () => {
         <nav className="w-element cxfmyo2 cakzhz0">
           <Link
             className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d c1p2fx3l cgq12ug"
-            to="/"
+            to="/dashboard"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -61,10 +67,7 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Dashboard</span>
           </Link>
-          <a
-            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
-            href="#"
-          >
+          <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -85,10 +88,7 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Compras</span>
           </a>
-          <a
-            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
-            href="#"
-          >
+          <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -115,10 +115,7 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Fornecedores</span>
           </a>
-          <a
-            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
-            href="#"
-          >
+          <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -144,10 +141,7 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Produtos</span>
           </a>
-          <a
-            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
-            href="#"
-          >
+          <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -170,9 +164,9 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Conversas</span>
           </a>
-          <a
+          <Link
             className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
-            href="#"
+            to="/users"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -193,13 +187,10 @@ const Sidebar: React.FC = () => {
               <circle cx="12" cy="7" r="4" className="w-element"></circle>
             </svg>
             <span className="w-element c1ecb946">Usuários</span>
-          </a>
+          </Link>
         </nav>
       </div>
-      <a
-        className="w-element cxfmyo2 czmubw1 c1txfwb5 ckuxw8l c1duku8a c1aly4eg c1kt19v2 c6oassu c1paxih4 c1fo4vub c1d2y0sw c16qm41d c1g20eth"
-        href="#"
-      >
+      <a className="w-element cxfmyo2 czmubw1 c1txfwb5 ckuxw8l c1duku8a c1aly4eg c1kt19v2 c6oassu c1paxih4 c1fo4vub c1d2y0sw c16qm41d c1g20eth">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"

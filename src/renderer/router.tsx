@@ -1,7 +1,9 @@
 import { jwtDecode } from "jwt-decode";
 import { createHashRouter, redirect } from "react-router-dom";
 import { DashboardPage } from "./pages/dashboard.page";
+import { HomePage } from "./pages/home.page";
 import { LoginPage } from "./pages/login.page";
+import { UsersPage } from "./pages/users/users.page";
 
 async function requireAuth(): Promise<null> {
   const token = (await window.electron.get_token()) as string;
@@ -21,9 +23,18 @@ const router = createHashRouter([
   },
   {
     path: "/",
-    element: <DashboardPage />,
+    element: <HomePage />,
     loader: requireAuth,
-    children: [],
+    children: [
+      {
+        path: "/dashboard",
+        element: <DashboardPage />,
+      },
+      {
+        path: "/users",
+        element: <UsersPage />,
+      },
+    ],
   },
 ]);
 

@@ -81,6 +81,19 @@
     margin: 0;
     padding: 0;
   }
+  input.w-checkbox {
+    appearance: none;
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.15;
+    box-sizing: border-box;
+    text-transform: none;
+    background-color: transparent;
+    background-image: none;
+    border: 0px solid rgb(226 232 240 / 1);
+    margin: 0;
+    padding: 0;
+  }
   span.w-checkbox-indicator {
     box-sizing: border-box;
   }
@@ -325,6 +338,9 @@
   .cwl5cql {
     align-self: center;
   }
+  .c162qxl7 {
+    box-shadow: 0 2px 6px #0000004d;
+  }
   .c1f66oib:hover {
     background-color: #009951;
   }
@@ -351,6 +367,24 @@
   }
   .cilp93e {
     color: #14ae5c;
+  }
+  .c1kioyyu {
+    background-color: #0000001a;
+  }
+  .c28x5g0 {
+    max-width: 75%;
+  }
+  .c1emytx9 {
+    font-size: 1.5em;
+  }
+  .c125mbkf {
+    padding-top: 5px;
+  }
+  .cgqluls:disabled {
+    background-color: #34c759;
+  }
+  .cedv1w3:disabled {
+    color: #fff;
   }
   .c16qm41d {
     padding: 10px;
@@ -528,22 +562,23 @@
   .clss4hi:disabled {
     opacity: 0.5;
   }
-  .c1eszdkn[data-state="checked"] {
+
+  .c1eszdkn:checked {
     background-color: #34c759;
   }
-  .cghda8d[data-state="checked"] {
+  .cghda8d:checked {
     color: transparent;
   }
-  .c16294q[data-state="checked"] {
+  .c16294q:checked {
     border-top-color: #02542d;
   }
-  .cbwj8mt[data-state="checked"] {
+  .cbwj8mt:checked {
     border-right-color: #02542d;
   }
-  .c1k8evl1[data-state="checked"] {
+  .c1k8evl1:checked {
     border-bottom-color: #02542d;
   }
-  .c5xxbry[data-state="checked"] {
+  .c5xxbry:checked {
     border-left-color: #02542d;
   }
   .cifpwwm {
@@ -690,8 +725,14 @@
   .c1rl33l3 {
     grid-template-columns: 1fr 2fr 1fr;
   }
+  .c13mh5yu {
+    justify-self: center;
+  }
   .cu8nwni {
     justify-self: end;
+  }
+  .cu8nwns {
+    justify-self: start;
   }
   .cixejmr {
     flex-direction: row;
@@ -720,7 +761,7 @@
   .c1a0gb29:disabled {
     pointer-events: none;
   }
-  .c12q5bo6[data-state="active"] {
+  .c12q5bo6:active {
     color: #34c759;
   }
   .c1m7jwal {
