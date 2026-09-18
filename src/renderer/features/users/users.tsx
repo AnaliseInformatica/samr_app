@@ -6,10 +6,12 @@ import {
   useState,
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { UUIDTypes } from "uuid";
 import Pagination from "../../components/pagination";
 import { useConfirmationModalContext } from "../../confirmation.modal";
 import UsersService from "../../services/users.service";
-import PaginationResponse from "../../types/pagination.response";
+import PaginationHeader from "../../types/pagination.header";
+import PaginationRequest from "../../types/pagination.request";
 import ResponseUserDTO from "../../types/users/response-user.dto";
 import Sidebar from "../sidebar";
 
@@ -19,13 +21,13 @@ const Users: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [users, setUsers] = useState<ResponseUserDTO[]>([]);
   const [checkboxes, setCheckboxes] = useState<string[]>([]);
-  const [pagination, setPagination] = useState<PaginationResponse>({});
+  const [pagination, setPagination] = useState<PaginationRequest>({});
   const [pageHeader, setPageHeader] = useState<PaginationHeader>({});
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(true);
-      UsersService.searchUser(pagination)
+      UsersService.searchUsers(pagination)
         .then((response) => {
           setUsers(response.data);
           setPageHeader({
@@ -54,7 +56,7 @@ const Users: React.FC = () => {
 
     if (id === "main-checkbox") {
       e.target.checked
-        ? setCheckboxes(users.map((user) => user.id))
+        ? setCheckboxes(users.map((user) => user.id.toString()))
         : setCheckboxes([]);
     } else {
       checkboxes.includes(value)
@@ -64,7 +66,7 @@ const Users: React.FC = () => {
   };
 
   const handleDelete = async (e: MouseEvent<HTMLButtonElement>) => {
-    const id: string = e.currentTarget.id;
+    const id: UUIDTypes = e.currentTarget.id;
 
     handleConfirmation({
       title: "Excluir",
@@ -89,7 +91,7 @@ const Users: React.FC = () => {
     });
   };
 
-  const handlePagination = useCallback((pagination: PaginationResponse) => {
+  const handlePagination = useCallback((pagination: PaginationRequest) => {
     setPagination(pagination);
   }, []);
 
@@ -191,14 +193,17 @@ const Users: React.FC = () => {
                 </thead>
                 <tbody className="w-element">
                   {users.map((user) => (
-                    <tr key={user.id} className="w-element cwxgsz c1p2fx3l">
+                    <tr
+                      key={user.id.toString()}
+                      className="w-element cwxgsz c1p2fx3l"
+                    >
                       <td className="w-element c1lc1c7t c1qj14bj">
                         <div className="cxfmyo2 c1hmfqf2 cjjz7rd c1up9ot0 c1qq6zm2 cwl5cql cwxgsz">
                           <input
-                            id={user.id}
+                            id={user.id.toString()}
                             type="checkbox"
-                            checked={checkboxes.includes(user.id)}
-                            value={user.id}
+                            checked={checkboxes.includes(user.id.toString())}
+                            value={user.id.toString()}
                             onChange={handleCheckbox}
                             className="w-checkbox c1hng62e cxxwom2 c1htkds2 crrvwhf c1u6gnp0 crd7t1j c13qdy0i c6nlx0z c23xeeh c1celb9b c16ns2p1 c1vfy6it clss4hi c1eszdkn cghda8d c16294q cbwj8mt c1k8evl1 c5xxbry"
                           />
@@ -240,7 +245,7 @@ const Users: React.FC = () => {
                       </td>
                       <td className="w-element c1qj14bj">
                         <button
-                          id={user.id}
+                          id={user.id.toString()}
                           type="button"
                           onClick={handleDelete}
                           className="w-element c1lc1c7t cwxgsz c3w2heb ctl7fcp c1dousxs c1nnmki5 c1bqls29 c1ebnxwh c15glkup cb6bwi9 cicz1xm ci5e35e c1r3ir91 c1m9b46x ckuxw8l ctsx64m c1qj14bj c1g20eth"

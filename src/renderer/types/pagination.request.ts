@@ -1,4 +1,4 @@
-interface PaginationResponse {
+interface PaginationRequest {
   page?: number;
   size?: number;
   sort?: string;
@@ -6,7 +6,7 @@ interface PaginationResponse {
   kwargs?: Record<string, any>;
 }
 
-export function pageToString(pagination: PaginationResponse): string {
+export function pageToString(pagination: PaginationRequest): string {
   return Object.entries(pagination)
     .filter(([_, value]) => value)
     .flatMap(([key, value]) =>
@@ -17,4 +17,4 @@ export function pageToString(pagination: PaginationResponse): string {
     .join("&");
 }
 
-export default PaginationResponse;
+export default PaginationRequest;

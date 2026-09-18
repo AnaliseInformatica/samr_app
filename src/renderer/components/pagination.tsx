@@ -1,10 +1,10 @@
-import PaginationResponse from "../types/pagination.response";
+import PaginationRequest from "../types/pagination.request";
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  pagination: PaginationResponse;
-  setPagination: (pagination: PaginationResponse) => void;
+  pagination: PaginationRequest;
+  setPagination: (pagination: PaginationRequest) => void;
 }
 
 const Pagination: React.FC<PaginationProps> = ({

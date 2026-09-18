@@ -4,3 +4,5 @@ interface PaginationHeader {
   total_elements?: number;
   total_pages?: number;
 }
+
+export default PaginationHeader;

@@ -1,6 +1,5 @@
 import { AxiosResponse } from "axios";
-import { UUIDTypes } from "uuid";
-import Pagination, { pageToString } from "../types/pagination.response";
+import PaginationRequest, { pageToString } from "../types/pagination.request";
 import RequestUserDTO from "../types/users/request-user.dto";
 import ResponseUserDTO from "../types/users/response-user.dto";
 import Api from "./api";
@@ -11,13 +10,13 @@ const UsersService = {
     return response;
   },
 
-  async getUser(id: UUIDTypes): Promise<AxiosResponse<ResponseUserDTO>> {
-    const response = await Api.get("/api/v1/users/" + { id });
+  async getUser(id: string): Promise<AxiosResponse<ResponseUserDTO>> {
+    const response = await Api.get("/api/v1/users/" + id);
     return response;
   },
 
-  async searchUser(
-    pagination: Pagination,
+  async searchUsers(
+    pagination: PaginationRequest,
   ): Promise<AxiosResponse<ResponseUserDTO[]>> {
     const response = await Api.get<ResponseUserDTO[]>(
       "/api/v1/users/search?" + pageToString(pagination),
@@ -33,15 +32,15 @@ const UsersService = {
   },
 
   async updateUser(
-    id: UUIDTypes,
+    id: string,
     data: RequestUserDTO,
   ): Promise<AxiosResponse<ResponseUserDTO, RequestUserDTO>> {
-    const response = await Api.put("/api/v1/users" + { id }, data);
+    const response = await Api.put("/api/v1/users/" + id, data);
     return response;
   },
 
-  async deleteUser(id: UUIDTypes) {
-    const response = await Api.delete("/api/v1/users" + { id });
+  async deleteUser(id: string) {
+    const response = await Api.delete("/api/v1/users/" + id);
     return response;
   },
 };

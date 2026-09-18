@@ -3,6 +3,7 @@ import { createHashRouter, redirect } from "react-router-dom";
 import { DashboardPage } from "./pages/dashboard.page";
 import { HomePage } from "./pages/home.page";
 import { LoginPage } from "./pages/login.page";
+import { SuppliersPage } from "./pages/suppliers/suppliers.page";
 import { UsersPage } from "./pages/users/users.page";
 
 async function requireAuth(): Promise<null> {
@@ -26,14 +27,9 @@ const router = createHashRouter([
     element: <HomePage />,
     loader: requireAuth,
     children: [
-      {
-        path: "/dashboard",
-        element: <DashboardPage />,
-      },
-      {
-        path: "/users",
-        element: <UsersPage />,
-      },
+      { path: "/dashboard", element: <DashboardPage /> },
+      { path: "/users", element: <UsersPage /> },
+      { path: "/suppliers", element: <SuppliersPage /> },
     ],
   },
 ]);

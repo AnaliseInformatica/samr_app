@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import SARM_logo from "../../assets/SAMR_logo.jpg";
+import SARMLogo from "../../assets/SAMR_logo.jpg";
 
 const Sidebar: React.FC = () => {
   return (
@@ -8,7 +8,7 @@ const Sidebar: React.FC = () => {
         <div className="w-element cxfmyo2 c1duku8a c1aly4eg">
           <img
             className="w-image c13yw1pd cp57iwu cwl5cql c7w10vj c1fo8f1m"
-            src={SARM_logo}
+            src={SARMLogo}
             alt="logo"
           />
           <p className="w-element cwl5cql c1e6jxa czii5ua cvbndys c1ecb946">
@@ -88,7 +88,10 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Compras</span>
           </a>
-          <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
+          <Link
+            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
+            to="/suppliers"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -114,7 +117,7 @@ const Sidebar: React.FC = () => {
               ></path>
             </svg>
             <span className="w-element c1ecb946">Fornecedores</span>
-          </a>
+          </Link>
           <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
             <svg
               xmlns="http://www.w3.org/2000/svg"
