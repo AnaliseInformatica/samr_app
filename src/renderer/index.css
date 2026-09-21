@@ -123,6 +123,12 @@
     margin: 0;
     padding: 0;
   }
+  td.w-row {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow : hidden;
+  }
 }
 @media all {
   .cxfmyo2 {
@@ -141,6 +147,7 @@
       #009951
     );
   }
+
   .c1ri9088 {
     position: relative;
   }
@@ -512,11 +519,17 @@
   .c18tu9cx {
     overflow-y: auto;
   }
+  .c151fdjx {
+    min-width: min-content;
+  }
   .c1b3anbt {
     min-width: 100%;
   }
   .c1oqjatu {
     width: 100px;
+  }
+  .c1ssudsf{
+    max-width: 250px;
   }
   .c1lqcsbr {
     border-spacing: 0px;

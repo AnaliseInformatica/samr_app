@@ -42,7 +42,7 @@ const SupplierService = {
     return response;
   },
 
-  async deleteSupplier(id: UUIDTypes) {
+  async deleteSupplier(id: UUIDTypes): Promise<AxiosResponse<void>> {
     const response = await Api.delete("/api/v1/suppliers/" + id);
     return response;
   },

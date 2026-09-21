@@ -3,12 +3,13 @@ import {
   MouseEvent,
   useCallback,
   useEffect,
-  useState,
+  useState
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { UUIDTypes } from "uuid";
 import Pagination from "../../components/pagination";
 import { useConfirmationModalContext } from "../../confirmation.modal";
+import { parseRoleValue } from "../../enums/roles.enum";
 import UsersService from "../../services/users.service";
 import PaginationHeader from "../../types/pagination.header";
 import PaginationRequest from "../../types/pagination.request";
@@ -209,14 +210,20 @@ const Users: React.FC = () => {
                           />
                         </div>
                       </td>
-                      <td className="w-element c1ils46z c1e6jxa c1i620pb">
-                        {user.displayName}
+                      <td className="w-element c151fdjx c1ssudsf">
+                        <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                          {user.displayName}
+                        </div>
                       </td>
-                      <td className="w-element c1i620pb c1ils46z c1e6jxa">
-                        {user.email}
+                      <td className="w-element c151fdjx c1ssudsf">
+                        <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                          {user.email}
+                        </div>
                       </td>
-                      <td className="w-element c1ils46z c1i620pb c1e6jxa">
-                        {user.role.role}
+                      <td className="w-element c151fdjx c1ssudsf">
+                        <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                          {parseRoleValue(user.role.role)}
+                        </div>
                       </td>
                       <td className="w-element c1qj14bj">
                         <button className="w-element cicz1xm ci5e35e c1r3ir91 c1m9b46x c1bqls29 c1ebnxwh c15glkup cb6bwi9 c3w2heb ctl7fcp c1dousxs c1nnmki5 c1lc1c7t cwxgsz ctsx64m c1qj14bj ckiopt4">
@@ -289,12 +296,14 @@ const Users: React.FC = () => {
                           {20 * pageHeader.current_page + pageHeader.page_size}{" "}
                           de {pageHeader.total_elements} resultados
                         </span>
-                        <Pagination
-                          currentPage={pageHeader.current_page}
-                          totalPages={pageHeader.total_pages}
-                          pagination={pagination}
-                          setPagination={handlePagination}
-                        />
+                        <div className="w-element c1esqb5i c1tvv68f c1uwkgym c1yzk093 cwl5cql">
+                          <Pagination
+                            currentPage={pageHeader.current_page}
+                            totalPages={pageHeader.total_pages}
+                            pagination={pagination}
+                            setPagination={handlePagination}
+                          />
+                        </div>
                       </div>
                     </td>
                   </tr>

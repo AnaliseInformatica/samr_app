@@ -118,7 +118,10 @@ const Sidebar: React.FC = () => {
             </svg>
             <span className="w-element c1ecb946">Fornecedores</span>
           </Link>
-          <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
+          <Link
+            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
+            to="/products"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -143,7 +146,7 @@ const Sidebar: React.FC = () => {
               <path d="m7.5 4.27 9 5.15" className="w-element"></path>
             </svg>
             <span className="w-element c1ecb946">Produtos</span>
-          </a>
+          </Link>
           <a className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l">
             <svg
               xmlns="http://www.w3.org/2000/svg"

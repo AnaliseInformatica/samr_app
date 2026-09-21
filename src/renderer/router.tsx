@@ -3,6 +3,7 @@ import { createHashRouter, redirect } from "react-router-dom";
 import { DashboardPage } from "./pages/dashboard.page";
 import { HomePage } from "./pages/home.page";
 import { LoginPage } from "./pages/login.page";
+import { ProductsPage } from "./pages/products/products.page";
 import { SuppliersPage } from "./pages/suppliers/suppliers.page";
 import { UsersPage } from "./pages/users/users.page";
 
@@ -30,6 +31,7 @@ const router = createHashRouter([
       { path: "/dashboard", element: <DashboardPage /> },
       { path: "/users", element: <UsersPage /> },
       { path: "/suppliers", element: <SuppliersPage /> },
+      { path: "/products", element: <ProductsPage /> },
     ],
   },
 ]);

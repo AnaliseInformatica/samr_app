@@ -3,11 +3,10 @@ import {
   MouseEvent,
   useCallback,
   useEffect,
-  useState
+  useState,
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { UUIDTypes } from "uuid";
-import SearchIcon from "../../../assets/search.svg";
 import Pagination from "../../components/pagination";
 import { useConfirmationModalContext } from "../../confirmation.modal";
 import SupplierService from "../../services/supplier.service";
@@ -34,7 +33,7 @@ const Suppliers: React.FC = () => {
           setSuppliers(response.data);
           setPageHeader({
             current_page: Number(response.headers["x-current-page"]),
-            total_pages: Number(response.headers["x-total-pages"]),
+            total_pages: /*Number(response.headers["x-total-pages"])*/ 50,
             page_size: Number(response.headers["x-page-size"]),
             total_elements: Number(response.headers["x-total-elements"]),
           });
@@ -212,13 +211,17 @@ const Suppliers: React.FC = () => {
                           />
                         </div>
                       </td>
-                      <td className="w-element c1i620pb c1e6jxa c1ils46z">
-                        {supplier.legalEntity?.businessName ??
-                          supplier.naturalPerson?.businessName}
+                      <td className="w-element c151fdjx c1ssudsf">
+                        <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                          {supplier.legalEntity?.businessName ??
+                            supplier.naturalPerson?.businessName}
+                        </div>
                       </td>
-                      <td className="w-element c1e6jxa c1i620pb c1ils46z">
-                        {maskCnpj(supplier.legalEntity?.cnpj) ??
-                          maskCpf(supplier.naturalPerson?.cpf)}
+                      <td className="w-element c151fdjx c1ssudsf">
+                        <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                          {maskCnpj(supplier.legalEntity?.cnpj) ??
+                            maskCpf(supplier.naturalPerson?.cpf)}
+                        </div>
                       </td>
                       <td className="w-element c1qj14bj">
                         <button className="w-element cicz1xm ci5e35e c1r3ir91 c1m9b46x c1bqls29 c1ebnxwh c15glkup cb6bwi9 c3w2heb ctl7fcp c1dousxs c1nnmki5 c1lc1c7t cwxgsz ctsx64m c1qj14bj ckiopt4">
@@ -286,18 +289,19 @@ const Suppliers: React.FC = () => {
                   <tr className="w-element cwxgsz">
                     <td className="w-element cx3fugq c1t4wgng c2ke4db c1ek0g2j c1qj14bj">
                       <div className="w-element cu4vftx c1rl33l3 ctkbepe c17t2jqj c1vfnlsf cnwfd0r c1w5x8nr cwxgsz">
-                        <span className="w-element cu8nwns c16qm41d c9ft7p2 cnrqzf6 c1pro9vx c1uwkgym c1yzk093 c1e6jxa cwl5cql c1ueormn c7c7ugw">
+                        <span className="w-element cu8nwns c16qm41d c9ft7p2 cnrqzf6 c1pro9vx c1uwkgym c1yzk093 c1e6jxa cwl5cql c1wg3my3 c1ueormn c7c7ugw">
                           Mostrando {1 + 20 * pageHeader.current_page} a{" "}
                           {20 * pageHeader.current_page + pageHeader.page_size}{" "}
                           de {pageHeader.total_elements} resultados
                         </span>
-                        <Pagination
-                          currentPage={pageHeader.current_page}
-                          totalPages={pageHeader.total_pages}
-                          pagination={pagination}
-                          setPagination={handlePagination}
-                        />
-                        <div className="w-element c1esqb5i c1tvv68f c1uwkgym c1yzk093"></div>
+                        <div className="w-element c1esqb5i c1tvv68f c1uwkgym c1yzk093 cwl5cql">
+                          <Pagination
+                            currentPage={pageHeader.current_page}
+                            totalPages={pageHeader.total_pages}
+                            pagination={pagination}
+                            setPagination={handlePagination}
+                          />
+                        </div>
                         <div className="w-element cxfmyo2 c1w5x8nr c1fjl8rj c12v67xp c1uwkgym c1yzk093 cu8nwni">
                           <button
                             type="button"
