@@ -125,9 +125,10 @@
   }
   td.w-row {
     display: -webkit-box;
+    line-clamp: 2;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow : hidden;
+    overflow: hidden;
   }
 }
 @media all {
@@ -528,8 +529,11 @@
   .c1oqjatu {
     width: 100px;
   }
-  .c1ssudsf{
+  .c1ssudsf {
     max-width: 250px;
+  }
+  .c18gl1a0 {
+    display: inline;
   }
   .c1lqcsbr {
     border-spacing: 0px;
@@ -828,6 +832,24 @@
       #34c759,
       #009951
     );
+  }
+  .c1d45xtz {
+    background-color: #ffe8a3;
+  }
+  .c5kmamr {
+    background-color: #fcb3ad;
+  }
+  .c15p1pqu {
+    background-color: #aff4c6;
+  }
+  .c1ppswv5 {
+    color: #02542d;
+  }
+  .ckuxw8l {
+    color: #900b09;
+  }
+  .c1pg04ir {
+    color: #522504;
   }
 }
 @media all and (max-width: 991px) {
