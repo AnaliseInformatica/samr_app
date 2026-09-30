@@ -1,16 +1,16 @@
 import { UUIDTypes } from "uuid";
 import SimpleResponseProductMetricDTO from "../product_metrics/simple-response-product-metric.dto";
-import ResponseSupplierDTO from "../suppliers/response-supplier.dto";
 
 interface ResponseProductDTO {
   id: UUIDTypes;
-  supplier: ResponseSupplierDTO;
+  suppliers: string[];
   productMetric: SimpleResponseProductMetricDTO;
   gixCode: string;
   factoryCode: string;
   description: string;
   line: string;
   family: string;
+  brand: string;
   createdAt: Date;
   updatedAt: Date;
 }

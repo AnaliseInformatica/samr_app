@@ -34,8 +34,6 @@ const Login: React.FC = () => {
           handleConfirmation({
             title: "Erro",
             description: `${error.response?.data?.message ?? error}`,
-            onClick: () => navigate(0),
-            onClose: () => navigate(0),
           }),
         );
     } else {
@@ -49,8 +47,6 @@ const Login: React.FC = () => {
           handleConfirmation({
             title: "Erro",
             description: `${error.response?.data?.message ?? error}`,
-            onClick: () => navigate(0),
-            onClose: () => navigate(0),
           }),
         );
     }

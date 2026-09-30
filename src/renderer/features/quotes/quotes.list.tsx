@@ -1,0 +1,251 @@
+import { Ring } from "ldrs/react";
+import "ldrs/react/Ring.css";
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Pagination from "../../components/pagination";
+import { useConfirmationModalContext } from "../../confirmation.modal";
+import ImportsService from "../../services/imports.service";
+import ResponseWeeklyImportDTO from "../../types/imports/response-weekly-import.dto";
+import PaginationHeader from "../../types/pagination.header";
+import PaginationRequest from "../../types/pagination.request";
+
+const ListQuotes: React.FC = () => {
+  const navigate = useNavigate();
+  const handleConfirmation = useConfirmationModalContext();
+  const [loading, setLoading] = useState<boolean>(true);
+  const [weeklyImport, setWeeklyImport] = useState<ResponseWeeklyImportDTO[]>(
+    [],
+  );
+  const [pagination, setPagination] = useState<PaginationRequest>({});
+  const [pageHeader, setPageHeader] = useState<PaginationHeader>({});
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(true);
+      ImportsService.searchWeeklyImport(pagination)
+        .then((response) => {
+          setWeeklyImport(response.data);
+          setPageHeader({
+            current_page: Number(response.headers["x-current-page"]),
+            total_pages: Number(response.headers["x-total-pages"]),
+            page_size: Number(response.headers["x-page-size"]),
+            total_elements: Number(response.headers["x-total-elements"]),
+          });
+        })
+        .catch((error) =>
+          handleConfirmation({
+            title: "Erro",
+            description: `${error.response?.data?.message ?? error}`,
+            onClick: () => navigate(0),
+            onClose: () => navigate(0),
+          }),
+        )
+        .finally(() => setLoading(false));
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [pagination]);
+
+  const handlePagination = useCallback((pagination: PaginationRequest) => {
+    setPagination(pagination);
+  }, []);
+
+  return (
+    <div className="w-element w-content">
+      <div className="w-element w-header cmd2wlk c121tlhc">
+        <h1 className="w-element w-header-title crhhkps">Compras</h1>
+        {weeklyImport.length === 0 ? (
+          <button type="button" className="w-element w-submit">
+            Importar Planilha
+          </button>
+        ) : (
+          <a className="w-element w-link">Solicitar Cotação</a>
+        )}
+      </div>
+      <div className="w-element w-main cmd2wlk">
+        <div className="w-element cxfmyo2 c1vfnlsf cnwfd0r">
+          <div className="w-element ck9e0qn c1htkds2 cxfmyo2">
+            <input
+              placeholder="Pesquisar"
+              value={pagination.query}
+              onChange={(e) =>
+                setPagination({
+                  ...pagination,
+                  query: e.target.value,
+                })
+              }
+              className="w-element w-input chs410s"
+            />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-element cx3fugq c10v9x cjbuava c7c7ugw c16qm41d lucide lucide-search-icon lucide-search"
+            >
+              <path d="m21 21-4.34-4.34" className="w-element"></path>
+              <circle cx="11" cy="11" r="8" className="w-element"></circle>
+            </svg>
+          </div>
+          <button className="w-elemen w-icon c1p2fx3l">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-element c6nlx0z c10v9x cjbuava c16qm41d cgq12ug lucide lucide-funnel-icon lucide-funnel"
+            >
+              <path
+                d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
+                className="w-element"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div className="w-element w-table">
+          {loading ? (
+            <span className="w-element w-table">
+              <Ring color="#34C759" />
+            </span>
+          ) : weeklyImport.length <= 0 ? (
+            <span className="w-element w-table c1i620pb c7c7ugw">
+              Importe a planilha da semana
+            </span>
+          ) : (
+            <table className="w-element">
+              <thead className="w-element cmd2wlk">
+                <tr className="w-element cwxgsz">
+                  <th className="w-element">Produto</th>
+                  <th className="w-element">Marca</th>
+                  <th className="w-element">Cod. Fábrica</th>
+                  <th className="w-element">Prioridade</th>
+                  <th className="w-element">Estoque</th>
+                  <th className="w-element">Comprar</th>
+                  <th className="w-element">Cotado</th>
+                </tr>
+              </thead>
+              <tbody className="w-element">
+                {weeklyImport.map((weeklyData) => (
+                  <tr className="w-element cwxgsz c1p2fx3l">
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.product.description}
+                      </div>
+                    </td>
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.product.brand}
+                      </div>
+                    </td>
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.product.factoryCode}
+                      </div>
+                    </td>
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.product.productMetric?.priority}
+                      </div>
+                    </td>
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.product.productMetric?.storage}
+                      </div>
+                    </td>
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.product.productMetric?.toBuy}
+                      </div>
+                    </td>
+                    <td className="w-element c151fdjx cwpsqcj">
+                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                        {weeklyData.quotes?.reduce(
+                          (a, c) => a + c.quantity,
+                          0,
+                        ) >= weeklyData.product.productMetric?.toBuy ? (
+                          <div className="w-element c18gl1a0 c15p1pqu c1ppswv5 c142tzk3 c1xqd8vm c93bdri c1fz7jek c1hsujpy cao8p9j">
+                            Sim
+                          </div>
+                        ) : weeklyData.quotes?.reduce(
+                            (a, c) => a + c.quantity,
+                            0,
+                          ) === 0 ? (
+                          <div className="w-element c18gl1a0 c5kmamr ckuxw8l c142tzk3 c1xqd8vm c93bdri c1fz7jek c1hsujpy cao8p9j">
+                            Não
+                          </div>
+                        ) : (
+                          <div className="w-element c18gl1a0 c1d45xtz c1pg04ir c142tzk3 c1xqd8vm c93bdri c1fz7jek c1hsujpy cao8p9j">
+                            Parcialmente
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                <tr className="w-element"></tr>
+              </tbody>
+              <tfoot className="w-element cmd2wlk">
+                <tr className="w-element cwxgsz">
+                  <td className="w-element" colSpan={7}>
+                    <div className="w-element w-tfoot">
+                      <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
+                        Mostrando {1 + 20 * pageHeader.current_page} a{" "}
+                        {20 * pageHeader.current_page + pageHeader.page_size} de{" "}
+                        {pageHeader.total_elements} resultados
+                      </span>
+                      <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
+                        <Pagination
+                          currentPage={pageHeader.current_page}
+                          totalPages={pageHeader.total_pages}
+                          pagination={pagination}
+                          setPagination={handlePagination}
+                        />
+                      </div>
+                      <div className="w-element cxfmyo2 cu8nwni c1fjl8rj c12v67xp c1uwkgym c1yzk093">
+                        <button
+                          type="button"
+                          className="w-element w-icon c1p2fx3l"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
+                          >
+                            <path d="M12 15V3" className="w-element"></path>
+                            <path
+                              d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                              className="w-element"
+                            ></path>
+                            <path d="m7 6 5-5 5 5" className="w-element"></path>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ListQuotes;

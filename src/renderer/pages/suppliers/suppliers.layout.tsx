@@ -1,6 +1,6 @@
 import Suppliers from "../../features/suppliers/suppliers";
 
-export function SuppliersPage() {
+export function SuppliersLayout() {
   return (
     <>
       <Suppliers />

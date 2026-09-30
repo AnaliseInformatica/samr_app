@@ -6,7 +6,7 @@ interface ResponseUserDTO {
   role: ResponseRoleDTO;
   displayName: string;
   email: string;
-  phoneNUmber: string;
+  phoneNumber: string;
   createdAt: Date;
   updatedAt: Date;
 }

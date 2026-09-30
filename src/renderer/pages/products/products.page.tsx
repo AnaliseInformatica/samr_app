@@ -1,9 +1,9 @@
-import Products from "../../features/products/products";
+import ListProducts from "../../features/products/products.list";
 
-export function ProductsPage() {
+export function ListProductsPage() {
   return (
     <>
-      <Products />
+      <ListProducts />
     </>
   );
 }

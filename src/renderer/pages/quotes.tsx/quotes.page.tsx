@@ -1,9 +1,9 @@
-import Quotes from "../../features/quotes/quotes";
+import ListQuotes from "../../features/quotes/quotes.list";
 
-export function QuotesPage() {
+export function ListQuotesPage() {
   return (
     <>
-      <Quotes />
+      <ListQuotes />
     </>
   );
 }
