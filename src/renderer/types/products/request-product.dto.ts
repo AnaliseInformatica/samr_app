@@ -1,11 +1,10 @@
 interface RequestProductDTO {
-  suppliersIds: string[];
+  brandId: string;
   gixCode: string;
   factoryCode: string;
   description: string;
   line: string;
   family: string;
-  brand: string;
 }
 
 export default RequestProductDTO;

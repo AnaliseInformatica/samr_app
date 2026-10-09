@@ -1,6 +1,6 @@
 interface RequestWeeklyImportDTO {
   gixCode: string;
-  brand: string;
+  brandId: string;
   factoryCode: string;
   description: string;
   line: string;

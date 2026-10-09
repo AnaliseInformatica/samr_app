@@ -123,6 +123,27 @@ const Sidebar: React.FC = () => {
           </Link>
           <Link
             className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
+            to="/brands"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-element c1b8czwk cqvpzie lucide lucide-tag preview-icon"
+            >
+              <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+              <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+            </svg>
+            <span className="w-element c1ecb946">Marcas</span>
+          </Link>
+          <Link
+            className="w-element cxfmyo2 c1duku8a c1aly4eg czmubw1 c6oassu c1paxih4 c1fo4vub c1d2y0sw c1k0v7s c1kt19v2 c16qm41d cgq12ug c1p2fx3l"
             to="/products"
           >
             <svg

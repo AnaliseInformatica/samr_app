@@ -1,5 +1,9 @@
 import { jwtDecode } from "jwt-decode";
 import { createHashRouter, Navigate, redirect } from "react-router-dom";
+import { CreateBrandPage } from "./pages/brands/brands.create.page";
+import { EditBrandsPage } from "./pages/brands/brands.edit.page";
+import { BrandsLayout } from "./pages/brands/brands.layout";
+import { ListBrandsPage } from "./pages/brands/brands.list.page";
 import { DashboardPage } from "./pages/dashboard.page";
 import { HomePage } from "./pages/home.page";
 import { LoginPage } from "./pages/login.page";
@@ -69,6 +73,16 @@ const router = createHashRouter([
         children: [
           { index: true, element: <Navigate to="list" replace /> },
           { path: "list", element: <ListQuotesPage /> },
+        ],
+      },
+      {
+        path: "brands",
+        element: <BrandsLayout />,
+        children: [
+          { index: true, element: <Navigate to="list" replace /> },
+          { path: "list", element: <ListBrandsPage /> },
+          { path: "create", element: <CreateBrandPage /> },
+          { path: "edit", element: <EditBrandsPage /> },
         ],
       },
     ],

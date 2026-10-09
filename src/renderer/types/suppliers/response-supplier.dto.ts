@@ -5,8 +5,7 @@ import ResponseNaturalPersonDTO from "./response-natural-person.dto";
 
 interface ResponseSupplierDTO {
   id: UUIDTypes;
-  legalEntity?: ResponseLegalEntityDTO;
-  naturalPerson?: ResponseNaturalPersonDTO;
+  entity: ResponseLegalEntityDTO | ResponseNaturalPersonDTO;
   address: ResponseAddressDTO;
   gixCode: string;
   email: string;

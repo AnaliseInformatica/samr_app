@@ -53,7 +53,9 @@ const ListQuotes: React.FC = () => {
     <div className="w-element w-content">
       <div className="w-element w-header cmd2wlk c121tlhc">
         <h1 className="w-element w-header-title crhhkps">Compras</h1>
-        {weeklyImport.length === 0 ? (
+        {loading ? (
+          <></>
+        ) : weeklyImport.length === 0 ? (
           <button type="button" className="w-element w-submit">
             Importar Planilha
           </button>
@@ -143,7 +145,7 @@ const ListQuotes: React.FC = () => {
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
                       <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {weeklyData.product.brand}
+                        {weeklyData.product.brand.name}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">

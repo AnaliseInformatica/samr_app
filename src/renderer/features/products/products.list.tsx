@@ -100,7 +100,9 @@ const ListProducts: React.FC = () => {
     <div className="w-element w-content">
       <div className="w-element w-header cmd2wlk c121tlhc">
         <h1 className="w-element w-header-title">Produtos</h1>
-        {products.length === 0 ? (
+        {loading ? (
+          <></>
+        ) : products.length === 0 ? (
           <button type="button" className="w-element w-submit">
             Importar Planilha
           </button>
@@ -228,7 +230,7 @@ const ListProducts: React.FC = () => {
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
                       <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {product.brand}
+                        {product.brand.name}
                       </div>
                     </td>
                     <td className="w-element c1lc1c7t c1qj14bj">
