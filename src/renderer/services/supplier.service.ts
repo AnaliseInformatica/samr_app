@@ -1,4 +1,4 @@
-import { AxiosResponse } from "axios";
+import { Axios, AxiosResponse } from "axios";
 import { UUIDTypes } from "uuid";
 import PaginationRequest, { pageToString } from "../types/pagination.request";
 import RequestSupplierDTO from "../types/suppliers/request-supplier.dto";
@@ -31,6 +31,13 @@ const SupplierService = {
     data: RequestSupplierDTO,
   ): Promise<AxiosResponse<ResponseSupplierDTO, RequestSupplierDTO>> {
     const response = await Api.post("/api/v1/suppliers", data);
+    return response;
+  },
+
+  async importSupplier(
+    data: RequestSupplierDTO[],
+  ): Promise<AxiosResponse<ResponseSupplierDTO[], RequestSupplierDTO[]>> {
+    const response = await Api.post("/api/v1/suppliers/import", data);
     return response;
   },
 

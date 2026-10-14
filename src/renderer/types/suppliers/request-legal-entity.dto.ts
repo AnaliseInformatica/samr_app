@@ -1,5 +1,5 @@
 interface RequestLegalEntityDTO {
-  cnpj: string;
+  cnpj?: string;
   businessName: string;
   commercialName: string;
 }

@@ -1,5 +1,5 @@
 interface RequestNaturalPersonDTO {
-  cpf: string;
+  cpf?: string;
   businessName: string;
 }
 

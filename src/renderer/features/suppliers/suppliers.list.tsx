@@ -5,6 +5,7 @@ import {
   MouseEvent,
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { useNavigate } from "react-router-dom";
@@ -15,12 +16,14 @@ import SupplierService from "../../services/supplier.service";
 import { maskCnpj, maskCpf, maskTelefone } from "../../types/mask";
 import PaginationHeader from "../../types/pagination.header";
 import PaginationRequest from "../../types/pagination.request";
-import ResponseLegalEntityDTO from "../../types/suppliers/response-legal-entity.dto";
 import ResponseSupplierDTO from "../../types/suppliers/response-supplier.dto";
+import { read, utils } from "xlsx";
+import RequestSupplierDTO from "../../types/suppliers/request-supplier.dto";
 
 const ListSuppliers: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
+  const fileRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [suppliers, setSuppliers] = useState<ResponseSupplierDTO[]>([]);
   const [checkboxes, setCheckboxes] = useState<string[]>([]);
@@ -100,6 +103,70 @@ const ListSuppliers: React.FC = () => {
     setPagination(pagination);
   }, []);
 
+  const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = await e.target.files?.[0].arrayBuffer();
+    if (!file) return;
+
+    const workbook = read(file);
+    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+    const raw_data = utils.sheet_to_json(worksheet);
+
+    const importForm: RequestSupplierDTO[] = raw_data
+      .map((data: any) => ({
+        legalEntity:
+          data["CNPJ"]?.toString().replace(/\D/g, "").length != 11
+            ? {
+                businessName: data["NOME"]?.toString().trimEnd(),
+                cnpj: data["CNPJ"]?.toString().replace(/\D/g, "") ?? null,
+                commercialName: "",
+              }
+            : null,
+        naturalPerson:
+          data["CNPJ"]?.toString().replace(/\D/g, "").length === 11
+            ? {
+                businessName: data["NOME"]?.toString().trimEnd(),
+                cpf: data["CNPJ"]?.toString().replace(/\D/g, "") ?? null,
+              }
+            : null,
+        address: {
+          cep: data["CEP"]?.toString().replace(/\D/g, "") ?? "",
+          uf: data["UF"]?.toString().trimEnd() ?? "",
+          city: data["CIDADE"]?.toString().trimEnd() ?? "",
+          neighborhood: data["BAIRRO"]?.toString().trimEnd() ?? "",
+          street: data["ENDEREÇO"]?.toString().trimEnd() ?? "",
+        },
+        gixCode: data["CÓDIGO"]?.toString().trimEnd(),
+        email: data["E-MAIL"]?.toString().trimEnd() ?? "",
+        phoneNumber1:
+          data["TELEFONE"]
+            ?.toString()
+            .trimEnd()
+            .replace(/(?=\/|  ).*|^\D*0|\D/g, "") ?? "",
+        phoneNumber2:
+          data["TELEFONE"]
+            ?.toString()
+            .trimEnd()
+            .replace(/ .*?(?=\/|  )|^(?!.*(?:\/|  )).*$|^\D*0|\D/g, "") ?? "",
+      }));
+
+    SupplierService.importSupplier(importForm)
+      .then(() =>
+        handleConfirmation({
+          title: "Importação realizada com Sucesso",
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      )
+      .catch((error) =>
+        handleConfirmation({
+          title: "Erro de Importação",
+          description: `${error.response?.data?.message ?? error}`,
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      );
+  };
+
   return (
     <div className="w-element w-content">
       <div className="w-element w-header cmd2wlk c121tlhc">
@@ -107,9 +174,23 @@ const ListSuppliers: React.FC = () => {
         {loading ? (
           <></>
         ) : suppliers.length === 0 ? (
-          <button type="button" className="w-element w-submit">
-            Importar Planilha
-          </button>
+          <>
+            <input
+              hidden
+              type="file"
+              ref={fileRef}
+              multiple={false}
+              accept=".csv, .xlsx, .xls"
+              onChange={handleImport}
+            ></input>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="w-element w-submit"
+            >
+              Importar Planilha
+            </button>
+          </>
         ) : (
           <></>
         )}
@@ -308,8 +389,17 @@ const ListSuppliers: React.FC = () => {
                         />
                       </div>
                       <div className="w-element cxfmyo2 cu8nwni c1fjl8rj c12v67xp c1uwkgym c1yzk093">
+                        <input
+                          hidden
+                          type="file"
+                          ref={fileRef}
+                          multiple={false}
+                          accept=".csv, .xlsx, .xls"
+                          onChange={handleImport}
+                        ></input>
                         <button
                           type="button"
+                          onClick={() => fileRef.current?.click()}
                           className="w-element w-icon c1p2fx3l"
                         >
                           <svg

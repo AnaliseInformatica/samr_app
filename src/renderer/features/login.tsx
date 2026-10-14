@@ -8,7 +8,6 @@ import RequestSignInDTO from "../types/auth/request-sing-in.dto";
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
-
   const [sentAccessCode, setSentAccessCode] = useState<boolean>(false);
   const [formData, setFormData] = useState<RequestSignInDTO>({
     email: "",
