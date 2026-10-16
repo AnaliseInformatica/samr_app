@@ -6,7 +6,7 @@ interface ResponseProductDTO {
   id: UUIDTypes;
   brand: SimpleResponseBrandsDTO;
   productMetric: SimpleResponseProductMetricDTO;
-  gixCode: string;
+  gixCode: number;
   factoryCode: string;
   description: string;
   line: string;

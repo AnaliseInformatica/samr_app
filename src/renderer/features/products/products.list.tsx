@@ -5,20 +5,24 @@ import {
   MouseEvent,
   useCallback,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { UUIDTypes } from "uuid";
+import { read, utils } from "xlsx";
 import Pagination from "../../components/pagination";
 import { useConfirmationModalContext } from "../../confirmation.modal";
 import ProductsService from "../../services/products.service";
 import PaginationHeader from "../../types/pagination.header";
 import PaginationRequest from "../../types/pagination.request";
+import RequestProductDTO from "../../types/products/request-product.dto";
 import ResponseProductDTO from "../../types/products/response-product.dto";
 
 const ListProducts: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
+  const fileRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [products, setProducts] = useState<ResponseProductDTO[]>([]);
   const [checkboxes, setCheckboxes] = useState<string[]>([]);
@@ -96,6 +100,45 @@ const ListProducts: React.FC = () => {
     setPagination(pagination);
   }, []);
 
+  const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = await e.target.files?.[0].arrayBuffer();
+    if (!file) return;
+
+    const workbook = read(file);
+    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+    const raw_data = utils.sheet_to_json(worksheet);
+
+    const importForm: RequestProductDTO[] = raw_data
+      .slice(0, 100)
+      .map((data: any) => ({
+        brandId: data["MARCA"]?.toString().trimEnd() ?? "",
+        gixCode: Number(data["CÓDIGO"]) ?? null,
+        factoryCode: data["CÓDIGOFÁBRICA"]?.toString().trimEnd() ?? "",
+        description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
+        line: data["LINHA"]?.toString().trimEnd() ?? "",
+        family: data["FAMÍLIA"]?.toString().trimEnd() ?? "",
+      }));
+
+    console.log(importForm);
+
+    ProductsService.importProduct(importForm)
+      .then(() =>
+        handleConfirmation({
+          title: "Importação realizada com Sucesso",
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      )
+      .catch((error) =>
+        handleConfirmation({
+          title: "Erro de Importação",
+          description: `${error.response?.data?.message ?? error}`,
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      );
+  };
+
   return (
     <div className="w-element w-content">
       <div className="w-element w-header cmd2wlk c121tlhc">
@@ -103,9 +146,23 @@ const ListProducts: React.FC = () => {
         {loading ? (
           <></>
         ) : products.length === 0 ? (
-          <button type="button" className="w-element w-submit">
-            Importar Planilha
-          </button>
+          <>
+            <input
+              hidden
+              type="file"
+              ref={fileRef}
+              multiple={false}
+              accept=".csv, .xlsx, .xls"
+              onChange={handleImport}
+            ></input>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="w-element w-submit"
+            >
+              Importar Planilha
+            </button>
+          </>
         ) : (
           <></>
         )}
@@ -313,6 +370,42 @@ const ListProducts: React.FC = () => {
                         />
                       </div>
                       <div className="w-element cxfmyo2 cu8nwni c1fjl8rj c12v67xp c1uwkgym c1yzk093">
+                        <input
+                          hidden
+                          type="file"
+                          ref={fileRef}
+                          multiple={false}
+                          accept=".csv, .xlsx, .xls"
+                          onChange={handleImport}
+                        ></input>
+                        <button
+                          type="button"
+                          onClick={() => fileRef.current?.click()}
+                          className="w-element w-icon c1p2fx3l"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
+                          >
+                            <path d="M12 15V3" className="w-element"></path>
+                            <path
+                              d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                              className="w-element"
+                            ></path>
+                            <path
+                              d="m7 10 5 5 5-5"
+                              className="w-element"
+                            ></path>
+                          </svg>
+                        </button>
                         <button
                           type="button"
                           className="w-element w-icon c1p2fx3l"

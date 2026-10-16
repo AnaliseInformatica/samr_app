@@ -117,7 +117,7 @@ const ListSuppliers: React.FC = () => {
           data["CNPJ"]?.toString().replace(/\D/g, "").length != 11
             ? {
                 businessName: data["NOME"]?.toString().trimEnd(),
-                cnpj: data["CNPJ"]?.toString().replace(/\D/g, "") ?? null,
+                cnpj: data["CNPJ"]?.toString().replace(/\D/g, "") ?? "",
                 commercialName: "",
               }
             : null,
@@ -125,7 +125,7 @@ const ListSuppliers: React.FC = () => {
           data["CNPJ"]?.toString().replace(/\D/g, "").length === 11
             ? {
                 businessName: data["NOME"]?.toString().trimEnd(),
-                cpf: data["CNPJ"]?.toString().replace(/\D/g, "") ?? null,
+                cpf: data["CNPJ"]?.toString().replace(/\D/g, "") ?? "",
               }
             : null,
         address: {
@@ -135,7 +135,7 @@ const ListSuppliers: React.FC = () => {
           neighborhood: data["BAIRRO"]?.toString().trimEnd() ?? "",
           street: data["ENDEREÇO"]?.toString().trimEnd() ?? "",
         },
-        gixCode: data["CÓDIGO"]?.toString().trimEnd(),
+        gixCode: Number(data["CÓDIGO"]) ?? null,
         email: data["E-MAIL"]?.toString().trimEnd() ?? "",
         phoneNumber1:
           data["TELEFONE"]
@@ -148,6 +148,8 @@ const ListSuppliers: React.FC = () => {
             .trimEnd()
             .replace(/ .*?(?=\/|  )|^(?!.*(?:\/|  )).*$|^\D*0|\D/g, "") ?? "",
       }));
+
+    console.log(importForm);
 
     SupplierService.importSupplier(importForm)
       .then(() =>

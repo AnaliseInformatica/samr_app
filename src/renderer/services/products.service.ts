@@ -33,6 +33,13 @@ const ProductsService = {
     return response;
   },
 
+  async importProduct(
+    data: RequestProductDTO[],
+  ): Promise<AxiosResponse<void, RequestProductDTO[]>> {
+    const response = await Api.post("/api/v1/products/import", data);
+    return response;
+  },
+
   async updateProduct(
     id: UUIDTypes,
     data: RequestProductDTO,

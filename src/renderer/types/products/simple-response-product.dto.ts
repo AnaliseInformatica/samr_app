@@ -3,7 +3,7 @@ import { UUIDTypes } from "uuid";
 interface SimpleResponseProductDTO {
   id: UUIDTypes;
   brand: UUIDTypes;
-  gixCode: string;
+  gixCode: number;
   factoryCode: string;
   description: string;
   line: string;

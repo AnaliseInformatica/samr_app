@@ -36,7 +36,7 @@ const SupplierService = {
 
   async importSupplier(
     data: RequestSupplierDTO[],
-  ): Promise<AxiosResponse<ResponseSupplierDTO[], RequestSupplierDTO[]>> {
+  ): Promise<AxiosResponse<void, RequestSupplierDTO[]>> {
     const response = await Api.post("/api/v1/suppliers/import", data);
     return response;
   },

@@ -1,6 +1,6 @@
 interface RequestProductDTO {
   brandId: string;
-  gixCode: string;
+  gixCode: number;
   factoryCode: string;
   description: string;
   line: string;

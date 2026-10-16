@@ -4,7 +4,7 @@ import ResponseNaturalPersonDTO from "./response-natural-person.dto";
 
 interface SimpleResponseSuppliersDTO {
   id: UUIDTypes;
-  gixCode: string;
+  gixCode: number;
   entity: ResponseLegalEntityDTO | ResponseNaturalPersonDTO;
   createdAt: Date;
   updatedAt: Date;

@@ -7,7 +7,7 @@ interface ResponseSupplierDTO {
   id: UUIDTypes;
   entity: ResponseLegalEntityDTO | ResponseNaturalPersonDTO;
   address: ResponseAddressDTO;
-  gixCode: string;
+  gixCode: number;
   email: string;
   phoneNumber1: string;
   phoneNumber2: string;

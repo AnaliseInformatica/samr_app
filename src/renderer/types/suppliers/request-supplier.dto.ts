@@ -6,7 +6,7 @@ interface RequestSupplierDTO {
   legalEntity?: RequestLegalEntityDTO;
   naturalPerson?: RequestNaturalPersonDTO;
   address: RequestAddressDTO;
-  gixCode: string;
+  gixCode: number;
   email: string;
   phoneNumber1: string;
   phoneNumber2: string;
