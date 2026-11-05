@@ -1,20 +1,17 @@
 {
   "compilerOptions": {
-    "target": "ES6",
+    "target": "ES2025",
     "allowJs": true,
-    "module": "commonjs",
+    "module": "nodenext",
     "skipLibCheck": true,
     "esModuleInterop": true,
     "noImplicitAny": true,
     "sourceMap": true,
-    "baseUrl": ".",
-    "outDir": "dist",
-    "moduleResolution": "node",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "moduleResolution": "nodenext",
     "resolveJsonModule": true,
     "jsx": "react-jsx",
-    "paths": {
-      "*": ["node_modules/*"]
-    }
   },
   "include": ["src/**/*"]
 }

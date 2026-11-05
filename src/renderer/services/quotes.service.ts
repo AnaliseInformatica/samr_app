@@ -17,8 +17,8 @@ const QuotesService = {
   },
 
   async createQuote(
-    data: RequestQuoteDTO,
-  ): Promise<AxiosResponse<ResponseQuoteDTO, RequestQuoteDTO>> {
+    data: RequestQuoteDTO[],
+  ): Promise<AxiosResponse<ResponseQuoteDTO, RequestQuoteDTO[]>> {
     const response = await Api.post("/api/v1/quotes", data);
     return response;
   },

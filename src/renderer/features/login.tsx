@@ -27,6 +27,7 @@ const Login: React.FC = () => {
       await AuthService.singIn(formData)
         .then((response) => {
           window.electron.set_token(response.data.token);
+          window.electron.set_user(JSON.stringify(response.data.user));
           navigate("/");
         })
         .catch((error) =>
@@ -144,7 +145,7 @@ const Login: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="w-element cjdogvm c3w2heb ctl7fcp c1dousxs c1nnmki5 c142tzk3 c1xqd8vm c93bdri c1fz7jek c1bqls29 c1ebnxwh c15glkup cb6bwi9 cjjz7rd c1up9ot0 czii5ua c1qbf4nm czmubw1 cwl5cql c1fz61x2 c1b2cy0s cwxgsz c148i5zf c1f66oib c162qxl4 c1o1z475"
+              className="w-element cjdogvm c3w2heb ctl7fcp c1dousxs c1nnmki5 c142tzk3    c1bqls29 c1ebnxwh c15glkup cb6bwi9 cjjz7rd c1up9ot0 czii5ua c1qbf4nm czmubw1 cwl5cql c1fz61x2 c1b2cy0s cwxgsz c148i5zf c1f66oib c162qxl4 c1o1z475"
             >
               Entrar
             </button>

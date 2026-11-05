@@ -1,10 +1,11 @@
 import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
-import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { read, utils } from "xlsx";
 import Pagination from "../../components/pagination";
 import { useConfirmationModalContext } from "../../confirmation.modal";
 import ImportsService from "../../services/imports.service";
+import RequestWeeklyImportDTO from "../../types/imports/request-weekly-import.dto";
 import ResponseWeeklyImportDTO from "../../types/imports/response-weekly-import.dto";
 import PaginationHeader from "../../types/pagination.header";
 import PaginationRequest from "../../types/pagination.request";
@@ -12,6 +13,7 @@ import PaginationRequest from "../../types/pagination.request";
 const ListQuotes: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
+  const fileRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [weeklyImport, setWeeklyImport] = useState<ResponseWeeklyImportDTO[]>(
     [],
@@ -49,6 +51,53 @@ const ListQuotes: React.FC = () => {
     setPagination(pagination);
   }, []);
 
+  const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = await e.target.files?.[0].arrayBuffer();
+    if (!file) return;
+
+    const workbook = read(file);
+    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+    const raw_data = utils.sheet_to_json(worksheet);
+
+    const importForm: RequestWeeklyImportDTO[] = raw_data
+      .filter((data: any) => data["NECES"] != 0)
+      .map((data: any) => ({
+        gixCode: Number(data["CÓDIGO"]) ?? null,
+        brandId: data["Marca"]?.toString().trimEnd() ?? "",
+        lineId: data["Linha"]?.toString().trimEnd() ?? "",
+        familyId: data["Familia"]?.toString().trimEnd() ?? "",
+        factoryCode: data["CÓDIGO  DE FÁBRICA"]?.toString().trimEnd() ?? "",
+        description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
+        priority: data["ABC"]?.toString().trimEnd() ?? "",
+        storage: Number(data["ESTOQUEDISPONÍVEL"]) ?? null,
+        toBuy: Number(data["NECES"]) ?? null,
+        lastBought: Number(data["QTDEÚLT.COMPRA"]) ?? null,
+        lastValueSpend: data["VALORÚLT.COMPRA"]?.toString().trimEnd() ?? "",
+        lastBoughtAt: new Date(
+          (data["DATA ÚLT.COMPRA"] - 25569) * 86400 * 1000 + 10800000,
+        ),
+      }));
+
+    console.log(importForm);
+
+    ImportsService.weeklyImport(importForm)
+      .then(() =>
+        handleConfirmation({
+          title: "Importação realizada com Sucesso",
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      )
+      .catch((error) =>
+        handleConfirmation({
+          title: "Erro de Importação",
+          description: `${error.response?.data?.message ?? error}`,
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      );
+  };
+
   return (
     <div className="w-element w-content">
       <div className="w-element w-header cmd2wlk c121tlhc">
@@ -56,11 +105,31 @@ const ListQuotes: React.FC = () => {
         {loading ? (
           <></>
         ) : weeklyImport.length === 0 ? (
-          <button type="button" className="w-element w-submit">
-            Importar Planilha
-          </button>
+          <>
+            <input
+              hidden
+              type="file"
+              ref={fileRef}
+              multiple={false}
+              accept=".csv, .xlsx, .xls"
+              onChange={handleImport}
+            ></input>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="w-element w-submit"
+            >
+              Importar Planilha
+            </button>
+          </>
         ) : (
-          <a className="w-element w-link">Solicitar Cotação</a>
+          <Link
+            to="../create"
+            state={{ state: weeklyImport }}
+            className="w-element w-link"
+          >
+            Solicitar Cotação
+          </Link>
         )}
       </div>
       <div className="w-element w-main cmd2wlk">
@@ -137,55 +206,58 @@ const ListQuotes: React.FC = () => {
               </thead>
               <tbody className="w-element">
                 {weeklyImport.map((weeklyData) => (
-                  <tr className="w-element cwxgsz c1p2fx3l">
+                  <tr
+                    key={weeklyData.product.id.toString()}
+                    className="w-element cwxgsz c1p2fx3l"
+                  >
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.product.description}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.product.brand.name}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.product.factoryCode}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.product.productMetric?.priority}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.product.productMetric?.storage}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.product.productMetric?.toBuy}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {weeklyData.quotes?.reduce(
                           (a, c) => a + c.quantity,
                           0,
                         ) >= weeklyData.product.productMetric?.toBuy ? (
-                          <div className="w-element c18gl1a0 c15p1pqu c1ppswv5 c142tzk3 c1xqd8vm c93bdri c1fz7jek c1hsujpy cao8p9j">
+                          <div className="w-element c18gl1a0 c15p1pqu c1ppswv5 c142tzk3    c1hsujpy cao8p9j">
                             Sim
                           </div>
                         ) : weeklyData.quotes?.reduce(
                             (a, c) => a + c.quantity,
                             0,
                           ) === 0 ? (
-                          <div className="w-element c18gl1a0 c5kmamr ckuxw8l c142tzk3 c1xqd8vm c93bdri c1fz7jek c1hsujpy cao8p9j">
+                          <div className="w-element c18gl1a0 c5kmamr ckuxw8l c142tzk3    c1hsujpy cao8p9j">
                             Não
                           </div>
                         ) : (
-                          <div className="w-element c18gl1a0 c1d45xtz c1pg04ir c142tzk3 c1xqd8vm c93bdri c1fz7jek c1hsujpy cao8p9j">
+                          <div className="w-element c18gl1a0 c1d45xtz c1pg04ir c142tzk3    c1hsujpy cao8p9j">
                             Parcialmente
                           </div>
                         )}
@@ -200,14 +272,14 @@ const ListQuotes: React.FC = () => {
                   <td className="w-element" colSpan={7}>
                     <div className="w-element w-tfoot">
                       <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
-                        Mostrando {1 + 20 * pageHeader.current_page} a{" "}
-                        {20 * pageHeader.current_page + pageHeader.page_size} de{" "}
-                        {pageHeader.total_elements} resultados
+                        Mostrando {1 + 20 * pageHeader.current_page!} a{" "}
+                        {20 * pageHeader.current_page! + pageHeader.page_size!}{" "}
+                        de {pageHeader.total_elements} resultados
                       </span>
                       <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
                         <Pagination
-                          currentPage={pageHeader.current_page}
-                          totalPages={pageHeader.total_pages}
+                          currentPage={pageHeader.current_page!}
+                          totalPages={pageHeader.total_pages!}
                           pagination={pagination}
                           setPagination={handlePagination}
                         />
@@ -234,7 +306,7 @@ const ListQuotes: React.FC = () => {
                               d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
                               className="w-element"
                             ></path>
-                            <path d="m7 6 5-5 5 5" className="w-element"></path>
+                            <path d="m7 8 5-5 5 5" className="w-element"></path>
                           </svg>
                         </button>
                       </div>

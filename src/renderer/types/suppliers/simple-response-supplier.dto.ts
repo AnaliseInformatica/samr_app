@@ -1,11 +1,13 @@
 import { UUIDTypes } from "uuid";
+import ResponseAddressDTO from "./response-address.dto";
 import ResponseLegalEntityDTO from "./response-legal-entity.dto";
 import ResponseNaturalPersonDTO from "./response-natural-person.dto";
 
 interface SimpleResponseSuppliersDTO {
   id: UUIDTypes;
-  gixCode: number;
   entity: ResponseLegalEntityDTO | ResponseNaturalPersonDTO;
+  address: ResponseAddressDTO;
+  gixCode: number;
   createdAt: Date;
   updatedAt: Date;
 }

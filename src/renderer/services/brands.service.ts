@@ -17,7 +17,7 @@ const BrandService = {
     return response;
   },
 
-  async searchBrands(
+  async searchQuoteBrand(
     pagination: PaginationRequest,
   ): Promise<AxiosResponse<ResponseBrandsDTO[]>> {
     const response = await Api.get(

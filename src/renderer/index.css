@@ -39,16 +39,15 @@
   }
   button.w-element {
     box-sizing: border-box;
+    padding: 0;
     margin: 0;
     font-family: inherit;
     font-size: 100%;
     line-height: 1.15;
     text-transform: none;
     cursor: pointer;
-    border-top-style: solid;
-    border-right-style: solid;
-    border-bottom-style: solid;
-    border-left-style: solid;
+    border-style: none;
+    background-color: transparent;
   }
   button.w-select {
     height: 40px;
@@ -93,7 +92,7 @@
     padding: 2px;
   }
   button.w-select-value-multi:hover {
-    background-color: #f5fff5
+    background-color: #f5fff5;
   }
   button.w-select-with-input {
     position: absolute;
@@ -152,6 +151,71 @@
     padding: 15px;
     border-radius: 10px;
   }
+  div.w-main-simple {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 0;
+    row-gap: 10px;
+    column-gap: 10px;
+    padding: 15px;
+    border-radius: 10px;
+  }
+  div.w-list {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 0;
+    column-gap: 10px;
+    row-gap: 10px;
+    height: 100px;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+  div.w-tabpanels {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    flex-shrink: 0;
+  }
+  div.w-tabgroup {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    column-gap: 10px;
+    row-gap: 10px;
+  }
+  div.w-tablist {
+    display: inline-flex;
+    justify-content: space-around;
+    align-items: start;
+    border-radius: 10px;
+    column-gap: 10px;
+    row-gap: 10px;
+    padding: 5px;
+  }
+  button.w-tab {
+    display: flex;
+    flex-direction: column;
+    border-style: none;
+    column-gap: 5px;
+    row-gap: 5px;
+    padding: 5px;
+    width: 160px;
+    color: transparent;
+  }
+  div.w-tab {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 0;
+    flex-shrink: 1;
+    height: 30px;
+    width: 30px;
+    align-self: center;
+    justify-content: center;
+    border-radius: 100%;
+  }
   div.w-table {
     display: flex;
     overflow: auto;
@@ -161,6 +225,12 @@
     min-width: 100%;
     height: 100px;
     max-height: 100%;
+  }
+  div.w-expandable-table {
+    display: flex;
+    overflow: auto;
+    flex-grow: 1;
+    flex-shrink: 0;
   }
   div.w-grid {
     display: grid;
@@ -278,6 +348,22 @@
     text-align: start;
     background-color: #f5f5f5;
   }
+  input.w-table {
+    background-color: #f5f5f5;
+    border-style: none;
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 14px;
+    width: 100%;
+    height: 40px;
+  }
+  input.w-table[type="number"]::-webkit-inner-spin-button {
+    background-color: #f5f5f5;
+  }
+  input.w-table[type="number"]::-webkit-outer-spin-button {
+    background-color: #f5f5f5;
+  }
   label.w-element {
     box-sizing: border-box;
     margin: 0;
@@ -309,6 +395,36 @@
     flex-shrink: 0;
     text-align: center;
   }
+  span.w-radio-field {
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    column-gap: 5px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  div.w-radio-field {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    row-gap: 5px;
+    column-gap: 5px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+  div.w-radio-field::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    border: 20px solid transparent;
+    border-right-color: #ffffff;
+    border-left: 0;
+    border-top: 0;
+    margin-left: -10px;
+  }
   table.w-element {
     flex-grow: 1;
     flex-shrink: 0;
@@ -339,8 +455,31 @@
   div.w-tab-content {
     box-sizing: border-box;
   }
-  td.w-row {
+  div.w-row {
     display: -webkit-box;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: center;
+    overflow: hidden;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  button.w-row {
+    display: flex;
+    flex-direction: row;
+    height: 38px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border-style: none;
+    background-color: transparent;
+    row-gap: 10px;
+    column-gap: 10px;
+  }
+  span.w-row {
+    display: -webkit-box;
+    text-align: center;
     overflow: hidden;
     line-clamp: 2;
     -webkit-line-clamp: 2;
@@ -534,16 +673,7 @@
     background-color: #34c759;
   }
   .c142tzk3 {
-    border-top-left-radius: 15px;
-  }
-  .c1xqd8vm {
-    border-top-right-radius: 15px;
-  }
-  .c93bdri {
-    border-bottom-left-radius: 15px;
-  }
-  .c1fz7jek {
-    border-bottom-right-radius: 15px;
+    border-radius: 15px;
   }
   .c1bqls29 {
     border-top-width: 0px;
@@ -583,6 +713,9 @@
   }
   .c1xwlf40 {
     background-color: #f5f5f5;
+  }
+  .c25dgs2d {
+    background-color: #d9d9d9;
   }
   .cx3fugq {
     position: absolute;
@@ -1012,6 +1145,9 @@
   .c12q5bo6:active {
     color: #34c759;
   }
+  .c12q5bo6[data-selected] {
+    color: #34c759;
+  }
   .c1m7jwal {
     width: 160px;
   }
@@ -1049,7 +1185,7 @@
     width: 1px;
   }
   .c1jjh7u3 {
-    width: 25%;
+    max-width: 25%;
   }
   .cpwor6z {
     align-self: flex-start;
@@ -1173,10 +1309,10 @@
     left: 0.5rem;
   }
   .c6pnu6h {
-    height: 0.875rem;
+    height: 0px;
   }
   .c88pg1z {
-    width: 0.875rem;
+    width: 0px;
   }
   .c6sdhd8 {
     height: 12px;

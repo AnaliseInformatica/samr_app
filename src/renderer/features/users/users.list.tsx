@@ -1,5 +1,4 @@
 import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
 import {
   ChangeEvent,
   MouseEvent,
@@ -200,17 +199,13 @@ const ListUsers: React.FC = () => {
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {user.displayName}
-                      </div>
+                      <div className="w-row c1ils46z">{user.displayName}</div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {user.email}
-                      </div>
+                      <div className="w-row c1ils46z">{user.email}</div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {parseRoleValue(user.role.role)}
                       </div>
                     </td>
@@ -286,14 +281,14 @@ const ListUsers: React.FC = () => {
                   <td className="w-element" colSpan={6}>
                     <div className="w-element w-tfoot">
                       <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
-                        Mostrando {1 + 20 * pageHeader.current_page} a{" "}
-                        {20 * pageHeader.current_page + pageHeader.page_size} de{" "}
-                        {pageHeader.total_elements} resultados
+                        Mostrando {1 + 20 * pageHeader.current_page!} a{" "}
+                        {20 * pageHeader.current_page! + pageHeader.page_size!}{" "}
+                        de {pageHeader.total_elements} resultados
                       </span>
                       <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
                         <Pagination
-                          currentPage={pageHeader.current_page}
-                          totalPages={pageHeader.total_pages}
+                          currentPage={pageHeader.current_page!}
+                          totalPages={pageHeader.total_pages!}
                           pagination={pagination}
                           setPagination={handlePagination}
                         />

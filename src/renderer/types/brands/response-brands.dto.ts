@@ -1,10 +1,10 @@
 import { UUIDTypes } from "uuid";
-import SimpleResponseSuppliersDTO from "../suppliers/simple-response-supplier.dto";
+import ResponseProductDTO from "../products/response-product.dto";
 
 interface ResponseBrandsDTO {
   id: UUIDTypes;
   name: string;
-  suppliers: SimpleResponseSuppliersDTO;
+  products: ResponseProductDTO[];
   createdAt: Date;
   updatedAt: Date;
 }

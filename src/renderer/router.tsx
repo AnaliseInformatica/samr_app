@@ -1,16 +1,13 @@
 import { jwtDecode } from "jwt-decode";
 import { createHashRouter, Navigate, redirect } from "react-router-dom";
-import { CreateBrandPage } from "./pages/brands/brands.create.page";
-import { EditBrandsPage } from "./pages/brands/brands.edit.page";
-import { BrandsLayout } from "./pages/brands/brands.layout";
-import { ListBrandsPage } from "./pages/brands/brands.list.page";
 import { DashboardPage } from "./pages/dashboard.page";
 import { HomePage } from "./pages/home.page";
 import { LoginPage } from "./pages/login.page";
 import { ProductsLayout } from "./pages/products/products.layout";
 import { ListProductsPage } from "./pages/products/products.page";
-import { QuotesLayout } from "./pages/quotes.tsx/quotes.layout";
-import { ListQuotesPage } from "./pages/quotes.tsx/quotes.page";
+import { CreateQuotesPage } from "./pages/quotes/quotes.create.page";
+import { QuotesLayout } from "./pages/quotes/quotes.layout";
+import { ListQuotesPage } from "./pages/quotes/quotes.page";
 import { SuppliersLayout } from "./pages/suppliers/suppliers.layout";
 import { ListSuppliersPage } from "./pages/suppliers/suppliers.list.page";
 import { CreateUsersPage } from "./pages/users/users.create.page";
@@ -20,12 +17,12 @@ import { ListUsersPage } from "./pages/users/users.list.page";
 
 async function requireAuth(): Promise<null> {
   const token = (await window.electron.get_token()) as string;
+  if (!token) throw redirect("/sign-in");
+
   const decoded = jwtDecode(token);
   const currentTime = Date.now() / 1000;
+  if (!decoded.exp || decoded.exp! < currentTime) throw redirect("/sign-in");
 
-  if (!token || decoded.exp < currentTime) {
-    throw redirect("/sign-in");
-  }
   return null;
 }
 
@@ -73,16 +70,7 @@ const router = createHashRouter([
         children: [
           { index: true, element: <Navigate to="list" replace /> },
           { path: "list", element: <ListQuotesPage /> },
-        ],
-      },
-      {
-        path: "brands",
-        element: <BrandsLayout />,
-        children: [
-          { index: true, element: <Navigate to="list" replace /> },
-          { path: "list", element: <ListBrandsPage /> },
-          { path: "create", element: <CreateBrandPage /> },
-          { path: "edit", element: <EditBrandsPage /> },
+          { path: "create", element: <CreateQuotesPage /> },
         ],
       },
     ],

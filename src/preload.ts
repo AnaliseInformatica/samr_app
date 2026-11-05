@@ -5,6 +5,8 @@ import { contextBridge, ipcRenderer } from "electron";
 const preload = {
   get_token: () => ipcRenderer.invoke("auth:get-token"),
   set_token: (token: string) => ipcRenderer.invoke("auth:set-token", token),
+  get_user: () => ipcRenderer.invoke("auth:get-user"),
+  set_user: (user: string) => ipcRenderer.invoke("auth:set-user", user),
 };
 
 contextBridge.exposeInMainWorld("electron", preload);

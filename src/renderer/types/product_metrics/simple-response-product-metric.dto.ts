@@ -8,7 +8,7 @@ interface SimpleResponseProductMetricDTO {
   storage: number;
   toBuy: number;
   lastBought: number;
-  lastValueSpend: number;
+  lastValueSpend: string;
   lastBoughtAt: Date;
   createdAt: Date;
 }

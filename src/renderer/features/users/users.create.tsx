@@ -8,7 +8,7 @@ import {
   ListboxOptions,
 } from "@headlessui/react";
 import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
+
 import { useEffect, useState } from "react";
 import { IMaskInput } from "react-imask";
 import { Link, useNavigate } from "react-router-dom";
@@ -123,7 +123,7 @@ const CreateUsers: React.FC = () => {
                 mask={["(00) 0000-0000", "(00) 00000-0000"]}
                 maxLength={15}
                 unmask={true}
-                onAccept={(value) =>
+                onAccept={(value: string) =>
                   setUserForm({ ...userForm, phoneNumber: value })
                 }
                 value={userForm.phoneNumber}

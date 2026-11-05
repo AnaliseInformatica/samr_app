@@ -64,3 +64,11 @@ ipcMain.handle("auth:get-token", async () => {
 ipcMain.handle("auth:set-token", async (_, token: string) => {
   store.set("accessToken", token);
 });
+
+ipcMain.handle("auth:get-user", async () => {
+  return store.get("user");
+});
+
+ipcMain.handle("auth:set-user", async (_, user: string) => {
+  store.set("user", user);
+});

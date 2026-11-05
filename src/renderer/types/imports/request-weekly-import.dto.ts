@@ -1,16 +1,16 @@
 interface RequestWeeklyImportDTO {
-  gixCode: string;
+  gixCode: number;
   brandId: string;
+  lineId: string;
+  familyId: string;
   factoryCode: string;
   description: string;
-  line: string;
-  family: string;
   priority: string;
   storage: number;
   toBuy: number;
   lastBought: number;
   lastValueSpend: number;
-  lastBoughtAt: number;
+  lastBoughtAt: Date;
 }
 
 export default RequestWeeklyImportDTO;

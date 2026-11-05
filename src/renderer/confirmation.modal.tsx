@@ -2,7 +2,7 @@ import {
   Description,
   Dialog,
   DialogPanel,
-  DialogTitle
+  DialogTitle,
 } from "@headlessui/react";
 import {
   createContext,
@@ -10,7 +10,7 @@ import {
   useContext,
   useEffect,
   useRef,
-  useState
+  useState,
 } from "react";
 
 interface ConfirmationModalNode {
@@ -26,8 +26,9 @@ type ConfirmationModalProps = {
 
 type ConfirmationModalContextType = (props: ConfirmationModalProps) => void;
 
-const ConfirmationModalContext =
-  createContext<ConfirmationModalContextType>(undefined);
+const ConfirmationModalContext = createContext<ConfirmationModalContextType>(
+  () => {},
+);
 
 export const useConfirmationModalContext = () => {
   const context = useContext(ConfirmationModalContext);
@@ -42,7 +43,7 @@ export const useConfirmationModalContext = () => {
 const ConfirmationModal: React.FC<ConfirmationModalNode> = ({ children }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [modalProps, setModalProps] = useState<ConfirmationModalProps>(null);
+  const [modalProps, setModalProps] = useState<ConfirmationModalProps>();
 
   useEffect(() => {
     if (isOpen) {
@@ -89,7 +90,7 @@ const ConfirmationModal: React.FC<ConfirmationModalNode> = ({ children }) => {
           <button
             ref={buttonRef}
             onClick={handleConfirm}
-            className="w-element cjdogvm c142tzk3 c1xqd8vm c93bdri c1fz7jek c3w2heb ctl7fcp c1dousxs c1nnmki5 czii5ua c1qbf4nm cwxgsz cwl5cql c1hsujpy cao8p9j c1f66oib c162qxl4"
+            className="w-element cjdogvm c142tzk3 c3w2heb ctl7fcp c1dousxs c1nnmki5 czii5ua c1qbf4nm cwxgsz cwl5cql c1hsujpy cao8p9j c1f66oib c162qxl4"
           >
             Confirmar
           </button>

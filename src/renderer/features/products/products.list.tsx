@@ -1,5 +1,4 @@
 import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
 import {
   ChangeEvent,
   MouseEvent,
@@ -108,16 +107,16 @@ const ListProducts: React.FC = () => {
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
     const raw_data = utils.sheet_to_json(worksheet);
 
-    const importForm: RequestProductDTO[] = raw_data
-      .slice(0, 100)
-      .map((data: any) => ({
-        brandId: data["MARCA"]?.toString().trimEnd() ?? "",
-        gixCode: Number(data["CÓDIGO"]) ?? null,
-        factoryCode: data["CÓDIGOFÁBRICA"]?.toString().trimEnd() ?? "",
-        description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
-        line: data["LINHA"]?.toString().trimEnd() ?? "",
-        family: data["FAMÍLIA"]?.toString().trimEnd() ?? "",
-      }));
+    console.log(raw_data);
+
+    const importForm: RequestProductDTO[] = raw_data.map((data: any) => ({
+      brandId: data["MARCA"]?.toString().trimEnd() ?? "",
+      lineId: data["LINHA"]?.toString().trimEnd() ?? "",
+      familyId: data["FAMÍLIA"]?.toString().trimEnd() ?? "",
+      gixCode: Number(data["CÓDIGO"]) ?? null,
+      factoryCode: data["CÓDIGOFÁBRICA"]?.toString().trimEnd() ?? "",
+      description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
+    }));
 
     console.log(importForm);
 
@@ -243,7 +242,6 @@ const ListProducts: React.FC = () => {
                   </td>
                   <th className="w-element">Cod. Fábrica</th>
                   <th className="w-element">Descrição</th>
-                  <th className="w-element">Linha</th>
                   <th className="w-element">Família</th>
                   <th className="w-element">Marca</th>
                   <td className="w-element c1lc1c7t"></td>
@@ -266,29 +264,22 @@ const ListProducts: React.FC = () => {
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {product.factoryCode}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {product.description}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {product.line}
+                      <div className="w-row c1ils46z">
+                        {product.family.name}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {product.family}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
-                        {product.brand.name}
-                      </div>
+                      <div className="w-row c1ils46z">{product.brand.name}</div>
                     </td>
                     <td className="w-element c1lc1c7t c1qj14bj">
                       <button className="w-element w-icon ckiopt4">
@@ -357,14 +348,14 @@ const ListProducts: React.FC = () => {
                   <td className="w-element" colSpan={8}>
                     <div className="w-element w-tfoot">
                       <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
-                        Mostrando {1 + 20 * pageHeader.current_page} a{" "}
-                        {20 * pageHeader.current_page + pageHeader.page_size} de{" "}
-                        {pageHeader.total_elements} resultados
+                        Mostrando {1 + 20 * pageHeader.current_page!} a{" "}
+                        {20 * pageHeader.current_page! + pageHeader.page_size!}{" "}
+                        de {pageHeader.total_elements} resultados
                       </span>
                       <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
                         <Pagination
-                          currentPage={pageHeader.current_page}
-                          totalPages={pageHeader.total_pages}
+                          currentPage={pageHeader.current_page!}
+                          totalPages={pageHeader.total_pages!}
                           pagination={pagination}
                           setPagination={handlePagination}
                         />
@@ -427,7 +418,7 @@ const ListProducts: React.FC = () => {
                               d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
                               className="w-element"
                             ></path>
-                            <path d="m7 6 5-5 5 5" className="w-element"></path>
+                            <path d="m7 8 5-5 5 5" className="w-element"></path>
                           </svg>
                         </button>
                       </div>

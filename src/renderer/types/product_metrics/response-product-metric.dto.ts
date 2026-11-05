@@ -10,8 +10,8 @@ interface ResponseProductMetricDTO {
   storage: number;
   toBuy: number;
   lastBought: number;
-  lastValueSpend: number;
-  lastBoughtAt: Date;
+  lastValueSpend: string;
+  lastBoughtAt: Date | undefined;
   createdAt: Date;
 }
 

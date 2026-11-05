@@ -32,6 +32,7 @@ const Pagination: React.FC<PaginationProps> = ({
   return (
     <div className="w-element c1esqb5i c1tvv68f c1uwkgym c1yzk093 c13mh5yu cxfmyo2">
       <button
+        type="button"
         key="chevron-left"
         disabled={currentPage === 0}
         onClick={() => setPagination({ ...pagination, page: currentPage - 1 })}
@@ -62,6 +63,7 @@ const Pagination: React.FC<PaginationProps> = ({
               : Math.ceil((previousPage + nextPage) / 2);
           return (
             <button
+              type="button"
               key={`ellipsis-${i}`}
               onClick={() => setPagination({ ...pagination, page: jumpPage })}
               className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 ctsx64m cicz1xm cicz1xm c1r3ir91 c1m9b46x c1lc1c7t cwxgsz c125mbkf c1p2fx3l cgq12ug"
@@ -72,6 +74,7 @@ const Pagination: React.FC<PaginationProps> = ({
         } else {
           return (
             <button
+              type="button"
               key={page}
               disabled={currentPage === page}
               onClick={() => setPagination({ ...pagination, page: page })}
@@ -83,6 +86,7 @@ const Pagination: React.FC<PaginationProps> = ({
         }
       })}
       <button
+        type="button"
         key="chevron-right"
         disabled={currentPage === totalPages - 1}
         onClick={() => setPagination({ ...pagination, page: currentPage + 1 })}

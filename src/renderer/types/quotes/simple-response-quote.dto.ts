@@ -5,7 +5,6 @@ interface SimpleResponseQuoteDTO {
   productMetric: UUIDTypes;
   user: UUIDTypes;
   quantity: number;
-  messageModel: string;
   createdAt: Date;
 }
 

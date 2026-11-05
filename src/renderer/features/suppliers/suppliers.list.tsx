@@ -1,5 +1,4 @@
 import { Ring } from "ldrs/react";
-import "ldrs/react/Ring.css";
 import {
   ChangeEvent,
   MouseEvent,
@@ -111,45 +110,42 @@ const ListSuppliers: React.FC = () => {
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
     const raw_data = utils.sheet_to_json(worksheet);
 
-    const importForm: RequestSupplierDTO[] = raw_data
-      .map((data: any) => ({
-        legalEntity:
-          data["CNPJ"]?.toString().replace(/\D/g, "").length != 11
-            ? {
-                businessName: data["NOME"]?.toString().trimEnd(),
-                cnpj: data["CNPJ"]?.toString().replace(/\D/g, "") ?? "",
-                commercialName: "",
-              }
-            : null,
-        naturalPerson:
-          data["CNPJ"]?.toString().replace(/\D/g, "").length === 11
-            ? {
-                businessName: data["NOME"]?.toString().trimEnd(),
-                cpf: data["CNPJ"]?.toString().replace(/\D/g, "") ?? "",
-              }
-            : null,
-        address: {
-          cep: data["CEP"]?.toString().replace(/\D/g, "") ?? "",
-          uf: data["UF"]?.toString().trimEnd() ?? "",
-          city: data["CIDADE"]?.toString().trimEnd() ?? "",
-          neighborhood: data["BAIRRO"]?.toString().trimEnd() ?? "",
-          street: data["ENDEREÇO"]?.toString().trimEnd() ?? "",
-        },
-        gixCode: Number(data["CÓDIGO"]) ?? null,
-        email: data["E-MAIL"]?.toString().trimEnd() ?? "",
-        phoneNumber1:
-          data["TELEFONE"]
-            ?.toString()
-            .trimEnd()
-            .replace(/(?=\/|  ).*|^\D*0|\D/g, "") ?? "",
-        phoneNumber2:
-          data["TELEFONE"]
-            ?.toString()
-            .trimEnd()
-            .replace(/ .*?(?=\/|  )|^(?!.*(?:\/|  )).*$|^\D*0|\D/g, "") ?? "",
-      }));
-
-    console.log(importForm);
+    const importForm: RequestSupplierDTO[] = raw_data.slice(0,10).map((data: any) => ({
+      legalEntity:
+        data["CNPJ"]?.toString().replace(/\D/g, "").length != 11
+          ? {
+              businessName: data["NOME"]?.toString().trimEnd(),
+              cnpj: data["CNPJ"]?.toString().replace(/\D/g, "") ?? "",
+              commercialName: "",
+            }
+          : undefined,
+      naturalPerson:
+        data["CNPJ"]?.toString().replace(/\D/g, "").length === 11
+          ? {
+              businessName: data["NOME"]?.toString().trimEnd(),
+              cpf: data["CNPJ"]?.toString().replace(/\D/g, "") ?? "",
+            }
+          : undefined,
+      address: {
+        cep: data["CEP"]?.toString().replace(/\D/g, "") ?? "",
+        uf: data["UF"]?.toString().trimEnd() ?? "",
+        city: data["CIDADE"]?.toString().trimEnd() ?? "",
+        neighborhood: data["BAIRRO"]?.toString().trimEnd() ?? "",
+        street: data["ENDEREÇO"]?.toString().trimEnd() ?? "",
+      },
+      gixCode: Number(data["CÓDIGO"]) ?? null,
+      email: data["E-MAIL"]?.toString().trimEnd() ?? "",
+      phoneNumber1:
+        data["TELEFONE"]
+          ?.toString()
+          .trimEnd()
+          .replace(/(?=\/|  ).*|^\D*0|\D/g, "") ?? "",
+      phoneNumber2:
+        data["TELEFONE"]
+          ?.toString()
+          .trimEnd()
+          .replace(/ .*?(?=\/|  )|^(?!.*(?:\/|  )).*$|^\D*0|\D/g, "") ?? "",
+    }));
 
     SupplierService.importSupplier(importForm)
       .then(() =>
@@ -294,19 +290,19 @@ const ListSuppliers: React.FC = () => {
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {supplier.entity?.businessName}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {"cnpj" in supplier.entity
                           ? maskCnpj(supplier.entity?.cnpj)
                           : maskCpf(supplier.entity?.cpf)}
                       </div>
                     </td>
                     <td className="w-element c151fdjx cwpsqcj">
-                      <div className="w-row c1ils46z c1e6jxa c1shrxhk cvzlb70">
+                      <div className="w-row c1ils46z">
                         {maskTelefone(supplier.phoneNumber1) ??
                           maskTelefone(supplier.phoneNumber2)}
                       </div>
@@ -378,14 +374,14 @@ const ListSuppliers: React.FC = () => {
                   <td className="w-element" colSpan={6}>
                     <div className="w-element w-tfoot">
                       <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
-                        Mostrando {1 + 20 * pageHeader.current_page} a{" "}
-                        {20 * pageHeader.current_page + pageHeader.page_size} de{" "}
-                        {pageHeader.total_elements} resultados
+                        Mostrando {1 + 20 * pageHeader.current_page!} a{" "}
+                        {20 * pageHeader.current_page! + pageHeader.page_size!}{" "}
+                        de {pageHeader.total_elements} resultados
                       </span>
                       <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
                         <Pagination
-                          currentPage={pageHeader.current_page}
-                          totalPages={pageHeader.total_pages}
+                          currentPage={pageHeader.current_page!}
+                          totalPages={pageHeader.total_pages!}
                           pagination={pagination}
                           setPagination={handlePagination}
                         />
@@ -448,7 +444,7 @@ const ListSuppliers: React.FC = () => {
                               d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
                               className="w-element"
                             ></path>
-                            <path d="m7 6 5-5 5 5" className="w-element"></path>
+                            <path d="m7 8 5-5 5 5" className="w-element"></path>
                           </svg>
                         </button>
                       </div>
