@@ -468,12 +468,14 @@
   button.w-row {
     display: flex;
     flex-direction: row;
-    height: 38px;
+    height: 100%;
     width: 100%;
     align-items: center;
     justify-content: center;
     border-style: none;
     background-color: transparent;
+    padding-left: 10px;
+    padding-right: 10px;
     row-gap: 10px;
     column-gap: 10px;
   }
@@ -674,6 +676,9 @@
   }
   .c142tzk3 {
     border-radius: 15px;
+  }
+  .cs16dhe {
+    border-radius: 10px;
   }
   .c1bqls29 {
     border-top-width: 0px;
@@ -1233,6 +1238,9 @@
   .cwpsqcj {
     max-width: 250px;
   }
+  .cus8xnx {
+    width: 250px;
+  }
   .ciz6o4p {
     grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
   }
@@ -1319,6 +1327,15 @@
   }
   .c6sdf48 {
     width: 12px;
+  }
+  .c29fjnd {
+    height: inherit;
+  }
+  .c5svwnd {
+    width: inherit;
+  }
+  .c426sgd {
+    table-layout: fixed;
   }
 }
 @media all and (max-width: 1168px) {

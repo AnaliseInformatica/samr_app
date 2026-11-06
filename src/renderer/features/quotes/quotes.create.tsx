@@ -511,7 +511,7 @@ const CreateQuotes: React.FC = () => {
                                     />
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <button
                                     type="button"
                                     id={family.id.toString()}
@@ -541,7 +541,7 @@ const CreateQuotes: React.FC = () => {
                                     </span>
                                   </button>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {family.products
                                       .map(
@@ -551,7 +551,7 @@ const CreateQuotes: React.FC = () => {
                                       .reduce((a, b) => a + b)}
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {family.products
                                       .map(
@@ -561,7 +561,7 @@ const CreateQuotes: React.FC = () => {
                                       .reduce((a, b) => a + b)}
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {family.products
                                       .map(
@@ -571,7 +571,7 @@ const CreateQuotes: React.FC = () => {
                                       .reduce((a, b) => a + b)}
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {family.products
                                       .map(
@@ -589,7 +589,7 @@ const CreateQuotes: React.FC = () => {
                               {expandable.includes(family.id.toString()) ? (
                                 <tr className="w-element">
                                   <td
-                                    className="w-element c6pnu6h c1xwlf40 c142tzk3"
+                                    className="w-element c6pnu6h c1xwlf40 cs16dhe"
                                     colSpan={6}
                                   >
                                     <div className="w-element w-expandable-table">
@@ -643,7 +643,7 @@ const CreateQuotes: React.FC = () => {
                                           ).map((data) => (
                                             <>
                                               <tr className="w-element cwxgsz">
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql">
                                                     <input
                                                       id="brand-checkbox"
@@ -665,7 +665,7 @@ const CreateQuotes: React.FC = () => {
                                                     />
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <button
                                                     type="button"
                                                     id={data.brand.id.toString()}
@@ -695,7 +695,7 @@ const CreateQuotes: React.FC = () => {
                                                     </span>
                                                   </button>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -706,7 +706,7 @@ const CreateQuotes: React.FC = () => {
                                                       .reduce((a, b) => a + b)}
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -717,7 +717,7 @@ const CreateQuotes: React.FC = () => {
                                                       .reduce((a, b) => a + b)}
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -728,7 +728,7 @@ const CreateQuotes: React.FC = () => {
                                                       .reduce((a, b) => a + b)}
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -750,7 +750,7 @@ const CreateQuotes: React.FC = () => {
                                               ) ? (
                                                 <tr className="w-element">
                                                   <td
-                                                    className="w-element c6pnu6h c25dgs2d c142tzk3"
+                                                    className="w-element c6pnu6h c25dgs2d cs16dhe"
                                                     colSpan={6}
                                                   >
                                                     <div className="w-element w-expandable-table">
@@ -809,7 +809,7 @@ const CreateQuotes: React.FC = () => {
                                                                 key={product.id.toString()}
                                                                 className="w-element cwxgsz"
                                                               >
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql">
                                                                     <input
                                                                       type="checkbox"
@@ -824,14 +824,14 @@ const CreateQuotes: React.FC = () => {
                                                                     />
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product.factoryCode
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -840,7 +840,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -849,7 +849,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -858,7 +858,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -867,7 +867,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -876,7 +876,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {product
                                                                       .productMetric
@@ -997,7 +997,7 @@ const CreateQuotes: React.FC = () => {
                                     />
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <button
                                     type="button"
                                     id={brand.id.toString()}
@@ -1027,7 +1027,7 @@ const CreateQuotes: React.FC = () => {
                                     </span>
                                   </button>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {brand.products
                                       .map(
@@ -1037,7 +1037,7 @@ const CreateQuotes: React.FC = () => {
                                       .reduce((a, b) => a + b)}
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {brand.products
                                       .map(
@@ -1047,7 +1047,7 @@ const CreateQuotes: React.FC = () => {
                                       .reduce((a, b) => a + b)}
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {brand.products
                                       .map(
@@ -1057,7 +1057,7 @@ const CreateQuotes: React.FC = () => {
                                       .reduce((a, b) => a + b)}
                                   </div>
                                 </td>
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                   <div className="w-row c1ils46z">
                                     {brand.products
                                       .map(
@@ -1075,7 +1075,7 @@ const CreateQuotes: React.FC = () => {
                               {expandable.includes(brand.id.toString()) ? (
                                 <tr className="w-element">
                                   <td
-                                    className="w-element c6pnu6h c1xwlf40 c142tzk3"
+                                    className="w-element c6pnu6h c1xwlf40 cs16dhe"
                                     colSpan={6}
                                   >
                                     <div className="w-element w-expandable-table">
@@ -1131,7 +1131,7 @@ const CreateQuotes: React.FC = () => {
                                           ).map((data) => (
                                             <>
                                               <tr className="w-element cwxgsz">
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql">
                                                     <input
                                                       id="brand-checkbox"
@@ -1153,7 +1153,7 @@ const CreateQuotes: React.FC = () => {
                                                     />
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <button
                                                     type="button"
                                                     id={data.family.id.toString()}
@@ -1183,7 +1183,7 @@ const CreateQuotes: React.FC = () => {
                                                     </span>
                                                   </button>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -1194,7 +1194,7 @@ const CreateQuotes: React.FC = () => {
                                                       .reduce((a, b) => a + b)}
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -1205,7 +1205,7 @@ const CreateQuotes: React.FC = () => {
                                                       .reduce((a, b) => a + b)}
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -1216,7 +1216,7 @@ const CreateQuotes: React.FC = () => {
                                                       .reduce((a, b) => a + b)}
                                                   </div>
                                                 </td>
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                   <div className="w-row c1ils46z">
                                                     {data.products
                                                       .map(
@@ -1238,7 +1238,7 @@ const CreateQuotes: React.FC = () => {
                                               ) ? (
                                                 <tr className="w-element">
                                                   <td
-                                                    className="w-element c6pnu6h c25dgs2d c142tzk3"
+                                                    className="w-element c6pnu6h c25dgs2d cs16dhe"
                                                     colSpan={6}
                                                   >
                                                     <div className="w-element w-expandable-table">
@@ -1297,7 +1297,7 @@ const CreateQuotes: React.FC = () => {
                                                                 key={product.id.toString()}
                                                                 className="w-element cwxgsz"
                                                               >
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql">
                                                                     <input
                                                                       type="checkbox"
@@ -1312,14 +1312,14 @@ const CreateQuotes: React.FC = () => {
                                                                     />
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product.factoryCode
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -1328,7 +1328,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -1337,7 +1337,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -1346,7 +1346,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -1355,7 +1355,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product
@@ -1364,7 +1364,7 @@ const CreateQuotes: React.FC = () => {
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cwpsqcj c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {product
                                                                       .productMetric
@@ -1502,42 +1502,42 @@ const CreateQuotes: React.FC = () => {
                         key={product.id.toString()}
                         className="w-element cwxgsz c1p2fx3l"
                       >
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.description}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.brand.name}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.factoryCode}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.productMetric.storage}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.productMetric.toBuy}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.productMetric.lastBought}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <div className="w-row c1ils46z">
                             {product.productMetric.lastValueSpend}
                           </div>
                         </td>
-                        <td className="w-element c151fdjx cwpsqcj">
+                        <td className="w-element c151fdjx cwpsqcj c29fjnd">
                           <Input
                             id={product.productMetric.id.toString()}
                             name="quantity"
@@ -1630,10 +1630,10 @@ const CreateQuotes: React.FC = () => {
                 ) : (
                   <>
                     {filter ? (
-                      <table className="w-element">
+                      <table className="w-element c426sgd c1clp6tj">
                         <thead className="w-element cmd2wlk">
                           <tr className="w-element cwxgsz">
-                            <th className="w-element">Família</th>
+                            <th className="w-element cus8xnx">Família</th>
                             <th className="w-element">Fornecedores</th>
                           </tr>
                         </thead>
@@ -1653,7 +1653,7 @@ const CreateQuotes: React.FC = () => {
                                 key={data.family.id.toString()}
                                 className="w-element cwxgsz c1p2fx3l"
                               >
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cus8xnx c29fjnd">
                                   <button
                                     type="button"
                                     id={data.family.id.toString()}
@@ -1683,7 +1683,7 @@ const CreateQuotes: React.FC = () => {
                                     </span>
                                   </button>
                                 </td>
-                                <td className="w-element c151fdjx">
+                                <td className="w-element c151fdjx c5svwnd">
                                   {(() => {
                                     const quotes = quoteForms.filter(
                                       (quotation) =>
@@ -1719,7 +1719,7 @@ const CreateQuotes: React.FC = () => {
                                           )
                                         }
                                       >
-                                        <div className="c1ri9088">
+                                        <div className="c1ri9088 c1clp6tj">
                                           {suppliersRef.length > 0 && (
                                             <div className="c1xwlf40 c1d3kw4t chckrb8 c1bscqbg">
                                               {suppliersRef.map((supplier) => (
@@ -1866,14 +1866,14 @@ const CreateQuotes: React.FC = () => {
                               ) ? (
                                 <tr className="w-element">
                                   <td
-                                    className="w-element c6pnu6h c1xwlf40 c142tzk3"
+                                    className="w-element c6pnu6h c1xwlf40 cs16dhe"
                                     colSpan={2}
                                   >
                                     <div className="w-element w-expandable-table">
-                                      <table className="w-element">
+                                      <table className="w-element c426sgd c1clp6tj">
                                         <thead>
                                           <tr className="w-element cwxgsz">
-                                            <th className="w-element">Marca</th>
+                                            <th className="w-element cus8xnx">Marca</th>
                                             <th className="w-element">
                                               Fornecedores
                                             </th>
@@ -1895,7 +1895,7 @@ const CreateQuotes: React.FC = () => {
                                                 key={data.brand.id.toString()}
                                                 className="w-element cwxgsz c1p2fx3l"
                                               >
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cus8xnx c29fjnd">
                                                   <button
                                                     type="button"
                                                     id={data.brand.id.toString()}
@@ -1925,7 +1925,7 @@ const CreateQuotes: React.FC = () => {
                                                     </span>
                                                   </button>
                                                 </td>
-                                                <td className="w-element c151fdjx">
+                                                <td className="w-element c151fdjx c5svwnd">
                                                   {(() => {
                                                     const quotes =
                                                       quoteForms.filter(
@@ -1970,7 +1970,7 @@ const CreateQuotes: React.FC = () => {
                                                           )
                                                         }
                                                       >
-                                                        <div className="c1ri9088">
+                                                        <div className="c1ri9088 c1clp6tj">
                                                           {suppliersRef.length >
                                                             0 && (
                                                             <div className="c25dgs2d c1d3kw4t chckrb8 c1bscqbg">
@@ -2143,14 +2143,14 @@ const CreateQuotes: React.FC = () => {
                                               ) ? (
                                                 <tr className="w-element">
                                                   <td
-                                                    className="w-element c6pnu6h c25dgs2d c142tzk3"
+                                                    className="w-element c6pnu6h c25dgs2d cs16dhe"
                                                     colSpan={2}
                                                   >
                                                     <div className="w-element w-expandable-table">
-                                                      <table className="w-element">
+                                                      <table className="w-element c426sgd c1clp6tj">
                                                         <thead>
                                                           <tr className="w-element cwxgsz">
-                                                            <th className="w-element">
+                                                            <th className="w-element cus8xnx">
                                                               Produto
                                                             </th>
                                                             <th className="w-element">
@@ -2165,14 +2165,14 @@ const CreateQuotes: React.FC = () => {
                                                                 key={product.id.toString()}
                                                                 className="w-element cwxgsz"
                                                               >
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cus8xnx c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product.description
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx">
+                                                                <td className="w-element c151fdjx c5svwnd">
                                                                   {(() => {
                                                                     const quotation =
                                                                       quoteForms.find(
@@ -2205,7 +2205,7 @@ const CreateQuotes: React.FC = () => {
                                                                           )
                                                                         }
                                                                       >
-                                                                        <div className="c1ri9088">
+                                                                        <div className="c1ri9088 c1clp6tj">
                                                                           {(quotation
                                                                             ?.suppliers
                                                                             .length ??
@@ -2412,10 +2412,10 @@ const CreateQuotes: React.FC = () => {
                         </tbody>
                       </table>
                     ) : (
-                      <table className="w-element">
+                      <table className="w-element c426sgd c1clp6tj">
                         <thead className="w-element cmd2wlk">
                           <tr className="w-element cwxgsz">
-                            <th className="w-element">Marca</th>
+                            <th className="w-element cus8xnx">Marca</th>
                             <th className="w-element">Fornecedores</th>
                           </tr>
                         </thead>
@@ -2435,7 +2435,7 @@ const CreateQuotes: React.FC = () => {
                                 key={data.brand.id.toString()}
                                 className="w-element cwxgsz c1p2fx3l"
                               >
-                                <td className="w-element c151fdjx cwpsqcj">
+                                <td className="w-element c151fdjx cus8xnx c29fjnd">
                                   <button
                                     type="button"
                                     id={data.brand.id.toString()}
@@ -2465,7 +2465,7 @@ const CreateQuotes: React.FC = () => {
                                     </span>
                                   </button>
                                 </td>
-                                <td className="w-element c151fdjx">
+                                <td className="w-element c151fdjx c5svwnd">
                                   {(() => {
                                     const quotes = quoteForms.filter(
                                       (quotation) =>
@@ -2501,7 +2501,7 @@ const CreateQuotes: React.FC = () => {
                                           )
                                         }
                                       >
-                                        <div className="c1ri9088">
+                                        <div className="c1ri9088 c1clp6tj">
                                           {suppliersRef.length > 0 && (
                                             <div className="c1xwlf40 c1d3kw4t chckrb8 c1bscqbg">
                                               {suppliersRef.map((supplier) => (
@@ -2646,14 +2646,14 @@ const CreateQuotes: React.FC = () => {
                               {expandable.includes(data.brand.id.toString()) ? (
                                 <tr className="w-element">
                                   <td
-                                    className="w-element c6pnu6h c1xwlf40 c142tzk3"
+                                    className="w-element c6pnu6h c1xwlf40 cs16dhe"
                                     colSpan={2}
                                   >
                                     <div className="w-element w-expandable-table">
-                                      <table className="w-element">
+                                      <table className="w-element c426sgd c1clp6tj">
                                         <thead>
                                           <tr className="w-element cwxgsz">
-                                            <th className="w-element">
+                                            <th className="w-element cus8xnx">
                                               Família
                                             </th>
                                             <th className="w-element">
@@ -2677,7 +2677,7 @@ const CreateQuotes: React.FC = () => {
                                                 key={data.family.id.toString()}
                                                 className="w-element cwxgsz c1p2fx3l"
                                               >
-                                                <td className="w-element c151fdjx cwpsqcj">
+                                                <td className="w-element c151fdjx cus8xnx c29fjnd">
                                                   <button
                                                     type="button"
                                                     id={data.family.id.toString()}
@@ -2707,7 +2707,7 @@ const CreateQuotes: React.FC = () => {
                                                     </span>
                                                   </button>
                                                 </td>
-                                                <td className="w-element c151fdjx">
+                                                <td className="w-element c151fdjx c5svwnd">
                                                   {(() => {
                                                     const quotes =
                                                       quoteForms.filter(
@@ -2752,7 +2752,7 @@ const CreateQuotes: React.FC = () => {
                                                           )
                                                         }
                                                       >
-                                                        <div className="c1ri9088">
+                                                        <div className="c1ri9088 c1clp6tj">
                                                           {suppliersRef.length >
                                                             0 && (
                                                             <div className="c25dgs2d c1d3kw4t chckrb8 c1bscqbg">
@@ -2925,14 +2925,14 @@ const CreateQuotes: React.FC = () => {
                                               ) ? (
                                                 <tr className="w-element">
                                                   <td
-                                                    className="w-element c6pnu6h c25dgs2d c142tzk3"
+                                                    className="w-element c6pnu6h c25dgs2d cs16dhe"
                                                     colSpan={2}
                                                   >
                                                     <div className="w-element w-expandable-table">
-                                                      <table className="w-element">
+                                                      <table className="w-element c426sgd c1clp6tj">
                                                         <thead>
                                                           <tr className="w-element cwxgsz">
-                                                            <th className="w-element">
+                                                            <th className="w-element cus8xnx">
                                                               Produto
                                                             </th>
                                                             <th className="w-element">
@@ -2947,14 +2947,14 @@ const CreateQuotes: React.FC = () => {
                                                                 key={product.id.toString()}
                                                                 className="w-element cwxgsz"
                                                               >
-                                                                <td className="w-element c151fdjx cwpsqcj">
+                                                                <td className="w-element c151fdjx cus8xnx c29fjnd">
                                                                   <div className="w-row c1ils46z">
                                                                     {
                                                                       product.description
                                                                     }
                                                                   </div>
                                                                 </td>
-                                                                <td className="w-element c151fdjx">
+                                                                <td className="w-element c151fdjx c5svwnd">
                                                                   {(() => {
                                                                     const quotation =
                                                                       quoteForms.find(
@@ -2987,7 +2987,7 @@ const CreateQuotes: React.FC = () => {
                                                                           )
                                                                         }
                                                                       >
-                                                                        <div className="c1ri9088">
+                                                                        <div className="c1ri9088 c1clp6tj">
                                                                           {(quotation
                                                                             ?.suppliers
                                                                             .length ??
@@ -3286,19 +3286,19 @@ const CreateQuotes: React.FC = () => {
                               />
                             </div>
                           </td>
-                          <td className="w-element c151fdjx cwpsqcj">
+                          <td className="w-element c151fdjx cwpsqcj c29fjnd">
                             <div className="w-row c1ils46z">
                               {supplier.entity.businessName}
                             </div>
                           </td>
-                          <td className="w-element c151fdjx cwpsqcj">
+                          <td className="w-element c151fdjx cwpsqcj c29fjnd">
                             <div className="w-row c1ils46z">
                               {"cnpj" in supplier.entity
                                 ? maskCnpj(supplier.entity?.cnpj)
                                 : maskCpf(supplier.entity?.cpf)}
                             </div>
                           </td>
-                          <td className="w-element c151fdjx cwpsqcj">
+                          <td className="w-element c151fdjx cwpsqcj c29fjnd">
                             <div className="w-row c1ils46z">
                               {
                                 quoteForms

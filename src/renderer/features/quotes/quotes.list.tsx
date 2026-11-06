@@ -208,37 +208,37 @@ const ListQuotes: React.FC = () => {
                     key={weeklyData.product.id.toString()}
                     className="w-element cwxgsz c1p2fx3l"
                   >
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.product.description}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.product.brand.name}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.product.factoryCode}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.product.productMetric?.priority}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.product.productMetric?.storage}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.product.productMetric?.toBuy}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {weeklyData.quotes?.reduce(
                           (a, c) => a + c.quantity,

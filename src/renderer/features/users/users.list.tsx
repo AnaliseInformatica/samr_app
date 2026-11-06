@@ -198,13 +198,13 @@ const ListUsers: React.FC = () => {
                         />
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">{user.displayName}</div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">{user.email}</div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {parseRoleValue(user.role.role)}
                       </div>

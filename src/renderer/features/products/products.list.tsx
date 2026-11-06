@@ -259,22 +259,22 @@ const ListProducts: React.FC = () => {
                         />
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {product.factoryCode}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {product.description}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">
                         {product.family.name}
                       </div>
                     </td>
-                    <td className="w-element c151fdjx cwpsqcj">
+                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
                       <div className="w-row c1ils46z">{product.brand.name}</div>
                     </td>
                     <td className="w-element c1lc1c7t c1qj14bj">
