@@ -49,8 +49,6 @@ const EditUsers: React.FC = () => {
   ) => {
     const { id, value } = e.target;
 
-    console.log(e);
-
     setUserForm({ ...userForm, [id]: value });
   };
 

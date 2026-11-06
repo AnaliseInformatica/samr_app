@@ -110,7 +110,7 @@ const ListSuppliers: React.FC = () => {
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
     const raw_data = utils.sheet_to_json(worksheet);
 
-    const importForm: RequestSupplierDTO[] = raw_data.slice(0,10).map((data: any) => ({
+    const importForm: RequestSupplierDTO[] = raw_data.map((data: any) => ({
       legalEntity:
         data["CNPJ"]?.toString().replace(/\D/g, "").length != 11
           ? {

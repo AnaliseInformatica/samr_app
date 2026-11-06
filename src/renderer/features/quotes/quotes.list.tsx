@@ -78,8 +78,6 @@ const ListQuotes: React.FC = () => {
         ),
       }));
 
-    console.log(importForm);
-
     ImportsService.weeklyImport(importForm)
       .then(() =>
         handleConfirmation({

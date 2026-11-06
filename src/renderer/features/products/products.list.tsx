@@ -107,18 +107,14 @@ const ListProducts: React.FC = () => {
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
     const raw_data = utils.sheet_to_json(worksheet);
 
-    console.log(raw_data);
-
     const importForm: RequestProductDTO[] = raw_data.map((data: any) => ({
-      brandId: data["MARCA"]?.toString().trimEnd() ?? "",
+      brandId: data["MARCA"]?.toString().trimEnd() ?? "GENÉRICO",
       lineId: data["LINHA"]?.toString().trimEnd() ?? "",
       familyId: data["FAMÍLIA"]?.toString().trimEnd() ?? "",
       gixCode: Number(data["CÓDIGO"]) ?? null,
       factoryCode: data["CÓDIGOFÁBRICA"]?.toString().trimEnd() ?? "",
       description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
     }));
-
-    console.log(importForm);
 
     ProductsService.importProduct(importForm)
       .then(() =>

@@ -195,7 +195,7 @@ const CreateQuotes: React.FC = () => {
     } else {
       checkSupplier.includes(value)
         ? setCheckSupplier((id) => id.filter((i) => i !== value))
-        : setCheckSupplier([...checkSupplier, value]); 
+        : setCheckSupplier([...checkSupplier, value]);
     }
   };
 
@@ -394,6 +394,7 @@ const CreateQuotes: React.FC = () => {
                     onChange={(e) =>
                       setPagination({
                         ...pagination,
+                        page: 0,
                         query: e.target.value,
                       })
                     }
@@ -422,7 +423,10 @@ const CreateQuotes: React.FC = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={(e) => setFilter(!filter)}
+                  onClick={(e) => {
+                    setFilter(!filter);
+                    setPagination({ ...pagination, page: 0 });
+                  }}
                   className="w-elemen w-icon c1p2fx3l"
                 >
                   <svg
@@ -1593,7 +1597,10 @@ const CreateQuotes: React.FC = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={(e) => setFilter(!filter)}
+                  onClick={(e) => {
+                    setFilter(!filter);
+                    setPagination({ ...pagination, page: 0 });
+                  }}
                   className="w-elemen w-icon c1p2fx3l"
                 >
                   <svg
@@ -1768,6 +1775,7 @@ const CreateQuotes: React.FC = () => {
                                             onChange={(e) =>
                                               setPagination({
                                                 ...pageSupplier,
+                                                page: 0,
                                                 query: e.target.value,
                                               })
                                             }
@@ -2029,6 +2037,7 @@ const CreateQuotes: React.FC = () => {
                                                             onChange={(e) =>
                                                               setPagination({
                                                                 ...pageSupplier,
+                                                                page: 0,
                                                                 query:
                                                                   e.target
                                                                     .value,
@@ -2268,6 +2277,7 @@ const CreateQuotes: React.FC = () => {
                                                                               setPagination(
                                                                                 {
                                                                                   ...pageSupplier,
+                                                                                  page: 0,
                                                                                   query:
                                                                                     e
                                                                                       .target
@@ -2547,6 +2557,7 @@ const CreateQuotes: React.FC = () => {
                                             onChange={(e) =>
                                               setPagination({
                                                 ...pageSupplier,
+                                                page: 0,
                                                 query: e.target.value,
                                               })
                                             }
@@ -2808,6 +2819,7 @@ const CreateQuotes: React.FC = () => {
                                                             onChange={(e) =>
                                                               setPagination({
                                                                 ...pageSupplier,
+                                                                page: 0,
                                                                 query:
                                                                   e.target
                                                                     .value,
@@ -3047,6 +3059,7 @@ const CreateQuotes: React.FC = () => {
                                                                               setPagination(
                                                                                 {
                                                                                   ...pageSupplier,
+                                                                                  page: 0,
                                                                                   query:
                                                                                     e
                                                                                       .target
