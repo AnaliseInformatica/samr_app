@@ -36,7 +36,7 @@ const Pagination: React.FC<PaginationProps> = ({
         key="chevron-left"
         disabled={currentPage === 0}
         onClick={() => setPagination({ ...pagination, page: currentPage - 1 })}
-        className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 ctsx64m cicz1xm ci5e35e c1r3ir91 c1m9b46x c1lc1c7t cwxgsz c125mbkf c1p2fx3l cgq12ug"
+        className="w-element w-pagination c125mbkf ctsx64m c1k0v7s c1p2fx3l"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -66,7 +66,7 @@ const Pagination: React.FC<PaginationProps> = ({
               type="button"
               key={`ellipsis-${i}`}
               onClick={() => setPagination({ ...pagination, page: jumpPage })}
-              className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 ctsx64m cicz1xm cicz1xm c1r3ir91 c1m9b46x c1lc1c7t cwxgsz c125mbkf c1p2fx3l cgq12ug"
+              className="w-element w-pagination c125mbkf ctsx64m c1k0v7s c1p2fx3l"
             >
               ...
             </button>
@@ -78,7 +78,7 @@ const Pagination: React.FC<PaginationProps> = ({
               key={page}
               disabled={currentPage === page}
               onClick={() => setPagination({ ...pagination, page: page })}
-              className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 ctsx64m cicz1xm ci5e35e c1r3ir91 c1m9b46x c1lc1c7t cwxgsz c1p2fx3l cgq12ug cgqluls cedv1w3"
+              className="w-element w-pagination"
             >
               {page + 1}
             </button>
@@ -90,7 +90,7 @@ const Pagination: React.FC<PaginationProps> = ({
         key="chevron-right"
         disabled={currentPage === totalPages - 1}
         onClick={() => setPagination({ ...pagination, page: currentPage + 1 })}
-        className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 ctsx64m cicz1xm ci5e35e c1r3ir91 c1m9b46x c1lc1c7t cwxgsz c125mbkf c1p2fx3l cgq12ug"
+        className="w-element w-pagination c125mbkf ctsx64m c1k0v7s c1p2fx3l"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

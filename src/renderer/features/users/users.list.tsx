@@ -1,4 +1,5 @@
 import { Ring } from "ldrs/react";
+import "ldrs/react/Ring.css";
 import {
   ChangeEvent,
   MouseEvent,

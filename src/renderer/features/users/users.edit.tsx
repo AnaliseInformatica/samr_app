@@ -8,6 +8,7 @@ import {
   ListboxOptions,
 } from "@headlessui/react";
 import { Ring } from "ldrs/react";
+import "ldrs/react/Ring.css";
 import { useEffect, useState } from "react";
 import { IMaskInput } from "react-imask";
 import { Link, useLocation, useNavigate } from "react-router-dom";

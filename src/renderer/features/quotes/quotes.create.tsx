@@ -5,17 +5,15 @@ import {
   ComboboxInput,
   ComboboxOption,
   ComboboxOptions,
-  Field,
   Input,
-  Radio,
-  RadioGroup,
   Tab,
   TabGroup,
   TabList,
   TabPanel,
-  TabPanels,
+  TabPanels
 } from "@headlessui/react";
 import { Ring } from "ldrs/react";
+import "ldrs/react/Ring.css";
 import {
   ChangeEvent,
   MouseEvent,
@@ -26,8 +24,11 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import Pagination from "../../components/pagination";
 import { useConfirmationModalContext } from "../../confirmation.modal";
+import BrandService from "../../services/brands.service";
 import FamiliesService from "../../services/families.service";
+import QuotesService from "../../services/quotes.service";
 import SupplierService from "../../services/supplier.service";
+import ResponseBrandsDTO from "../../types/brands/response-brands.dto";
 import ResponseFamilyDTO from "../../types/families/response-family.dto";
 import { maskCnpj, maskCpf } from "../../types/mask";
 import PaginationHeader from "../../types/pagination.header";
@@ -36,9 +37,6 @@ import ResponseProductDTO from "../../types/products/response-product.dto";
 import RequestQuoteDTO from "../../types/quotes/request-quote.dto";
 import ResponseSupplierDTO from "../../types/suppliers/response-supplier.dto";
 import { getUser } from "../../user.provider";
-import QuotesService from "../../services/quotes.service";
-import ResponseBrandsDTO from "../../types/brands/response-brands.dto";
-import BrandService from "../../services/brands.service";
 
 const CreateQuotes: React.FC = () => {
   const navigate = useNavigate();
@@ -312,16 +310,56 @@ const CreateQuotes: React.FC = () => {
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
+    if (quoteForms.length == 0) {
+      handleConfirmation({
+        title: "Erro",
+        description: "É necessário selecionar ao menos 1 produto.",
+      });
+      return;
+    }
+
     setSaving(true);
     await QuotesService.createQuote(quoteForms)
-      .then(() => navigate("../list"))
-      .catch((error) =>
+      .then(() =>
         handleConfirmation({
-          title: "Erro",
-          description: `${error.response?.data?.message ?? error}`,
+          title: "Cotação realizada com Sucesso",
+          onClick: () => navigate("../list"),
+          onClose: () => navigate("../list"),
         }),
       )
+      .catch((error) => {
+        if (error.status == 502) {
+          handleConfirmation({
+            title: "Cotação enviada com erros.",
+            description: `${error.response?.data?.message ?? error}`,
+            onClick: () => navigate("../list"),
+            onClose: () => navigate("../list"),
+          });
+        } else {
+          handleConfirmation({
+            title: "Erro",
+            description: `${error.response?.data?.message ?? error}`,
+          });
+        }
+      })
       .finally(() => setSaving(false));
+    // handleConfirmation({
+    //   title: "Arquivo .XLSX gerado",
+    //   description: "Deseja baixar o arquivo?",
+    //   onClick: () => {
+    //     var blob = new Blob([response.data]);
+    //     const link = document.createElement("a");
+    //     const url = URL.createObjectURL(blob);
+    //     link.href = url;
+    //     link.download =
+    //       response.headers["content-disposition"].match(
+    //         /filename="([^"]+)"/,
+    //       )?.[1];
+    //     link.click();
+    //     navigate("../list");
+    //   },
+    //   onClose: () => navigate("../list"),
+    // }),
   };
 
   return (
@@ -1873,7 +1911,9 @@ const CreateQuotes: React.FC = () => {
                                       <table className="w-element c426sgd c1clp6tj">
                                         <thead>
                                           <tr className="w-element cwxgsz">
-                                            <th className="w-element cus8xnx">Marca</th>
+                                            <th className="w-element cus8xnx">
+                                              Marca
+                                            </th>
                                             <th className="w-element">
                                               Fornecedores
                                             </th>

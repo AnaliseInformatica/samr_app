@@ -1,4 +1,5 @@
 import { Ring } from "ldrs/react";
+import "ldrs/react/Ring.css";
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { read, utils } from "xlsx";
