@@ -78,8 +78,8 @@ const ConfirmationModal: React.FC<ConfirmationModalNode> = ({ children }) => {
         onClose={handleClose}
         className="w-element cx3fugq c1ek0g2j c2ke4db c1t4wgng c1ev4an9 cxfmyo2 c1hmfqf2 c1qq6zm2 c1kioyyu"
       >
-        <DialogPanel className="w-element cmd2wlk c1bscqbg chckrb8 csb2mrn c1o7ok59 cxfmyo2 c144wjom c64snc5 c17t2jqj c1inbx50 c10hqv7b cakzhz0 c28x5g0 c17jjolh c162qxl7">
-          <div className="w-element">
+        <DialogPanel className="w-element w-modal">
+          <div className="w-element w-confirmation">
             <DialogTitle className="w-element c1e6jxa c1emytx9">
               {modalProps?.title}
             </DialogTitle>
@@ -90,7 +90,7 @@ const ConfirmationModal: React.FC<ConfirmationModalNode> = ({ children }) => {
           <button
             ref={buttonRef}
             onClick={handleConfirm}
-            className="w-element cjdogvm c142tzk3 c3w2heb ctl7fcp c1dousxs c1nnmki5 czii5ua c1qbf4nm cwxgsz cwl5cql c1hsujpy cao8p9j c1f66oib c162qxl4"
+            className="w-element w-submit cwl5cql c73nd78"
           >
             Confirmar
           </button>

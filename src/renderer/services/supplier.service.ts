@@ -27,6 +27,11 @@ const SupplierService = {
     return response;
   },
 
+  async exportSuppliers(): Promise<AxiosResponse<ArrayBuffer>> {
+    const response = await Api.get("/api/v1/suppliers/export", { responseType: 'blob' });
+    return response;
+  },
+
   async createSupplier(
     data: RequestSupplierDTO,
   ): Promise<AxiosResponse<ResponseSupplierDTO, RequestSupplierDTO>> {

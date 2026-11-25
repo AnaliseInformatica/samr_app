@@ -35,6 +35,12 @@ const ImportsService = {
     const response = Api.post("/api/v1/imports/weekly", data);
     return response;
   },
+
+  async deleteWeeklyImport(): Promise<AxiosResponse<void>> {
+    const response = Api.delete("/api/v1/imports/weekly");
+    return response;
+  },
+
 };
 
 export default ImportsService;

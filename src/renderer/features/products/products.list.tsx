@@ -24,6 +24,8 @@ const ListProducts: React.FC = () => {
   const handleConfirmation = useConfirmationModalContext();
   const fileRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [importing, setImporting] = useState<boolean>(false);
+  const [exporting, setExporting] = useState<boolean>(false);
   const [products, setProducts] = useState<ResponseProductDTO[]>([]);
   const [checkboxes, setCheckboxes] = useState<string[]>([]);
   const [pagination, setPagination] = useState<PaginationRequest>({});
@@ -101,8 +103,13 @@ const ListProducts: React.FC = () => {
   }, []);
 
   const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    setImporting(true);
     const file = await e.target.files?.[0].arrayBuffer();
-    if (!file) return;
+
+    if (!file) {
+      setImporting(false);
+      return;
+    }
 
     const workbook = read(file);
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -117,7 +124,7 @@ const ListProducts: React.FC = () => {
       description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
     }));
 
-    ProductsService.importProduct(importForm)
+    await ProductsService.importProduct(importForm)
       .then(() =>
         handleConfirmation({
           title: "Importação realizada com Sucesso",
@@ -132,7 +139,38 @@ const ListProducts: React.FC = () => {
           onClick: () => navigate(0),
           onClose: () => navigate(0),
         }),
-      );
+      )
+      .finally(() => setImporting(false));
+  };
+
+  const handleExport = async (e: MouseEvent<HTMLButtonElement>) => {
+    handleConfirmation({
+      title: "Importar",
+      description: "Deseja gerar um arquivo .xlsx?",
+      onClick: async () => {
+        setExporting(true);
+        await ProductsService.exportProducts()
+          .then((response) => {
+            var blob = new Blob([response.data]);
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            link.download =
+              response.headers["content-disposition"].match(
+                /filename="([^"]+)"/,
+              )?.[1];
+            link.click();
+            navigate("../list");
+          })
+          .catch((error) =>
+            handleConfirmation({
+              title: "Erro",
+              description: `${error.response?.data?.message ?? error}`,
+            }),
+          )
+          .finally(() => setExporting(false));
+      },
+    });
   };
 
   return (
@@ -370,53 +408,67 @@ const ListProducts: React.FC = () => {
                           type="button"
                           onClick={() => fileRef.current?.click()}
                           className="w-element w-icon c1p2fx3l"
+                          disabled={importing}
                         >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
-                          >
-                            <path d="M12 15V3" className="w-element"></path>
-                            <path
-                              d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
-                              className="w-element"
-                            ></path>
-                            <path
-                              d="m7 10 5 5 5-5"
-                              className="w-element"
-                            ></path>
-                          </svg>
+                          {importing ? (
+                            <Ring size={20} stroke={3} color="#34C759" />
+                          ) : (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
+                            >
+                              <path d="M12 15V3" className="w-element"></path>
+                              <path
+                                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                className="w-element"
+                              ></path>
+                              <path
+                                d="m7 10 5 5 5-5"
+                                className="w-element"
+                              ></path>
+                            </svg>
+                          )}
                         </button>
                         <button
                           type="button"
+                          onClick={handleExport}
                           className="w-element w-icon c1p2fx3l"
+                          disabled={exporting}
                         >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
-                          >
-                            <path d="M12 15V3" className="w-element"></path>
-                            <path
-                              d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
-                              className="w-element"
-                            ></path>
-                            <path d="m7 8 5-5 5 5" className="w-element"></path>
-                          </svg>
+                          {exporting ? (
+                            <Ring size={20} stroke={3} color="#34C759" />
+                          ) : (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
+                            >
+                              <path d="M12 15V3" className="w-element"></path>
+                              <path
+                                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                                className="w-element"
+                              ></path>
+                              <path
+                                d="m7 8 5-5 5 5"
+                                className="w-element"
+                              ></path>
+                            </svg>
+                          )}
                         </button>
                       </div>
                     </div>

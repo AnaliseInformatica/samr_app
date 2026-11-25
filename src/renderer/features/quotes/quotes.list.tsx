@@ -1,6 +1,13 @@
 import { Ring } from "ldrs/react";
 import "ldrs/react/Ring.css";
-import { ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
+import {
+  ChangeEvent,
+  MouseEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { read, utils } from "xlsx";
 import Pagination from "../../components/pagination";
@@ -95,6 +102,26 @@ const ListQuotes: React.FC = () => {
           onClose: () => navigate(0),
         }),
       );
+  };
+
+  const handleDelete = async (e: MouseEvent<HTMLButtonElement>) => {
+    handleConfirmation({
+      title: "Excluir planilha Semanal",
+      description:
+        "Tem certeza de que deseja excluir a planilha semanal.\n\nCaso tenha feito algum cotação, a exclusão não será possível.",
+      onClick: async () => {
+        await ImportsService.deleteWeeklyImport()
+          .then(() => navigate(0))
+          .catch((error) =>
+            handleConfirmation({
+              title: "Erro",
+              description: `${error.response?.data?.message ?? error}`,
+              onClick: () => navigate(0),
+              onClose: () => navigate(0),
+            }),
+          );
+      },
+    });
   };
 
   return (
@@ -287,6 +314,7 @@ const ListQuotes: React.FC = () => {
                         <button
                           type="button"
                           className="w-element w-icon c1p2fx3l"
+                          onClick={handleDelete}
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -298,14 +326,19 @@ const ListQuotes: React.FC = () => {
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            className="w-element c10v9x cjbuava lucide lucide-download-icon lucide-download"
+                            className="w-element c10v9x cjbuava ckrawjt c16qm41d lucide lucide-square-x-icon lucide-square-x"
                           >
-                            <path d="M12 15V3" className="w-element"></path>
-                            <path
-                              d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                            <rect
+                              width="18"
+                              height="18"
+                              x="3"
+                              y="3"
+                              rx="2"
+                              ry="2"
                               className="w-element"
-                            ></path>
-                            <path d="m7 8 5-5 5 5" className="w-element"></path>
+                            ></rect>
+                            <path d="m15 9-6 6" className="w-element"></path>
+                            <path d="m9 9 6 6" className="w-element"></path>
                           </svg>
                         </button>
                       </div>

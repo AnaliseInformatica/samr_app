@@ -340,6 +340,25 @@
     background-color: #ffffff;
   }
 
+  div.w-modal {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    background-color: #ffffff;
+    padding: 15px;
+    row-gap: 30px;
+    column-gap: 30px;
+    box-shadow: 0 2px 6px #0000004d;
+    max-width: 75%;
+    max-height: 75%;
+  }
+
+  div.w-confirmation {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
   thead.w-element {
     position: sticky;
     top: 0;
@@ -1694,6 +1713,10 @@
 
   .c426sgd {
     table-layout: fixed;
+  }
+
+  .c73nd78 {
+    min-height: 40px;
   }
 }
 

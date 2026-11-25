@@ -26,6 +26,11 @@ const ProductsService = {
     return response;
   },
 
+  async exportProducts(): Promise<AxiosResponse<ArrayBuffer>> {
+    const response = await Api.get("/api/v1/products/export", { responseType: 'blob' });
+    return response;
+  },
+
   async createProduct(
     data: RequestProductDTO,
   ): Promise<AxiosResponse<ResponseProductDTO, RequestProductDTO>> {

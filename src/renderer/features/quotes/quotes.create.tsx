@@ -343,23 +343,6 @@ const CreateQuotes: React.FC = () => {
         }
       })
       .finally(() => setSaving(false));
-    // handleConfirmation({
-    //   title: "Arquivo .XLSX gerado",
-    //   description: "Deseja baixar o arquivo?",
-    //   onClick: () => {
-    //     var blob = new Blob([response.data]);
-    //     const link = document.createElement("a");
-    //     const url = URL.createObjectURL(blob);
-    //     link.href = url;
-    //     link.download =
-    //       response.headers["content-disposition"].match(
-    //         /filename="([^"]+)"/,
-    //       )?.[1];
-    //     link.click();
-    //     navigate("../list");
-    //   },
-    //   onClose: () => navigate("../list"),
-    // }),
   };
 
   return (
