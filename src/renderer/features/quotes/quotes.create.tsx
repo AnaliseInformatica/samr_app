@@ -10,7 +10,7 @@ import {
   TabGroup,
   TabList,
   TabPanel,
-  TabPanels
+  TabPanels,
 } from "@headlessui/react";
 import { Ring } from "ldrs/react";
 import "ldrs/react/Ring.css";
@@ -36,19 +36,23 @@ import PaginationRequest from "../../types/pagination.request";
 import ResponseProductDTO from "../../types/products/response-product.dto";
 import RequestQuoteDTO from "../../types/quotes/request-quote.dto";
 import ResponseSupplierDTO from "../../types/suppliers/response-supplier.dto";
+import ResponseTemplateDTO from "../../types/templates/response-template.dto";
 import { getUser } from "../../user.provider";
+import TemplateService from "../../services/templates.service";
 
 const CreateQuotes: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
   const user = getUser();
   const [saving, setSaving] = useState<boolean>(false);
-  const [filter, setFilter] = useState<boolean>(true);
+  const [filter, setFilter] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [loadingSupplier, setLoadingSupplier] = useState<boolean>(true);
+  const [loadingTemplate, setLoadingTemplate] = useState<boolean>(true);
   const [families, setFamilies] = useState<ResponseFamilyDTO[]>([]);
   const [brands, setBrands] = useState<ResponseBrandsDTO[]>([]);
   const [suppliers, setSuppliers] = useState<ResponseSupplierDTO[]>([]);
+  const [templates, setTemplates] = useState<ResponseTemplateDTO[]>([]);
   const [selProducts, setSelProducts] = useState<ResponseProductDTO[]>([]);
   const [selSuppliers, setSelSuppliers] = useState<ResponseSupplierDTO[]>([]);
   const [expandable, setExpandable] = useState<string[]>([]);
@@ -175,6 +179,21 @@ const CreateQuotes: React.FC = () => {
 
     setSelSuppliers([...map.values()]);
   }, [quoteForms]);
+
+  useEffect(() => {
+    setLoadingTemplate(true);
+    TemplateService.getTemplates()
+      .then((response) => setTemplates(response.data))
+      .catch((error) =>
+        handleConfirmation({
+          title: "Erro",
+          description: `${error.response?.data?.message ?? error}`,
+          onClick: () => navigate(0),
+          onClose: () => navigate(0),
+        }),
+      )
+      .finally(() => setLoadingTemplate(false));
+  }, []);
 
   const handlePagination = useCallback((pagination: PaginationRequest) => {
     setPagination(pagination);
@@ -3221,7 +3240,7 @@ const CreateQuotes: React.FC = () => {
                 )}
               </div>
             </TabPanel>
-            <TabPanel className="w-element cxfmyo2 ck9e0qn cixejmr c1htkds2 cnwfd0r c1vfnlsf">
+            <TabPanel className="w-element w-main-row">
               <div className="w-element w-main-simple cmd2wlk c17lvbd0">
                 <div className="w-element cxfmyo2 c1vfnlsf cnwfd0r">
                   <div className="w-element ck9e0qn c1htkds2 cxfmyo2">
@@ -3345,23 +3364,29 @@ const CreateQuotes: React.FC = () => {
                 <span className="czmubw1 czii5ua c4zyb2x c1ev4an9">
                   Modelos de Mensagem
                 </span>
-                <div className="w-element w-list">
-                  <Button
-                    id="model_test"
-                    type="button"
-                    className="w-element"
-                    onClick={handleMessageModel}
-                  >
-                    <span className="w-radio-field c1xwlf40 c1hsujpy">
-                      <div className="w-radio-field cmd2wlk">
-                        <p className="c1ils46z c1kkwlee">TESTE</p>
-                        <span className="c9ft7p2 c1t4wgng c1ek0g2j cx3fugq">
-                          TESTE
-                        </span>
-                      </div>
-                    </span>
-                  </Button>
-                </div>
+                {templates.map((template) => (
+                  <div className="w-element w-list">
+                    <Button
+                      id={template.name}
+                      type="button"
+                      className="w-element"
+                      onClick={handleMessageModel}
+                    >
+                      <span className="w-element w-radio-field c1xwlf40 c1hsujpy">
+                        <div className="w-element w-radio-field cmd2wlk">
+                          <p className="w-element c1ils46z c1kkwlee">
+                            {template.components.map(
+                              (component) => component.text,
+                            )}
+                          </p>
+                          <span className="w-element c9ft7p2 c1t4wgng c1ek0g2j cx3fugq">
+                            {template.name}
+                          </span>
+                        </div>
+                      </span>
+                    </Button>
+                  </div>
+                ))}
                 <button
                   type="submit"
                   disabled={saving}
