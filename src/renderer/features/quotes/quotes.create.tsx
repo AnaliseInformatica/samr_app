@@ -3364,8 +3364,8 @@ const CreateQuotes: React.FC = () => {
                 <span className="czmubw1 czii5ua c4zyb2x c1ev4an9">
                   Modelos de Mensagem
                 </span>
-                {templates.map((template) => (
-                  <div className="w-element w-list">
+                <div className="w-element w-list">
+                  {templates.map((template) => (
                     <Button
                       id={template.name}
                       type="button"
@@ -3385,8 +3385,8 @@ const CreateQuotes: React.FC = () => {
                         </div>
                       </span>
                     </Button>
-                  </div>
-                ))}
+                  ))}
+                </div>
                 <button
                   type="submit"
                   disabled={saving}

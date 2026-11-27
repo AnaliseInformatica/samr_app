@@ -228,7 +228,11 @@ const ListSuppliers: React.FC = () => {
               onClick={() => fileRef.current?.click()}
               className="w-element w-submit"
             >
-              Importar Planilha
+              {importing ? (
+                <Ring size={20} stroke={3} color="#FFFFFF" />
+              ) : (
+                "Importar Planilha"
+              )}
             </button>
           </>
         ) : (

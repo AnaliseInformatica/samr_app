@@ -23,9 +23,8 @@ const ListQuotes: React.FC = () => {
   const handleConfirmation = useConfirmationModalContext();
   const fileRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [weeklyImport, setWeeklyImport] = useState<ResponseWeeklyImportDTO[]>(
-    [],
-  );
+  const [importing, setImporting] = useState<boolean>(false);
+  const [weeklyImport, setWeeklyImport] = useState<ResponseWeeklyImportDTO[]>([], );
   const [pagination, setPagination] = useState<PaginationRequest>({});
   const [pageHeader, setPageHeader] = useState<PaginationHeader>({});
 
@@ -60,8 +59,13 @@ const ListQuotes: React.FC = () => {
   }, []);
 
   const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    setImporting(true);
     const file = await e.target.files?.[0].arrayBuffer();
-    if (!file) return;
+
+    if (!file) {
+      setImporting(false);
+      return;
+    }
 
     const workbook = read(file);
     const worksheet = workbook.Sheets[workbook.SheetNames[0]];
@@ -101,7 +105,8 @@ const ListQuotes: React.FC = () => {
           onClick: () => navigate(0),
           onClose: () => navigate(0),
         }),
-      );
+      )
+      .finally(() => setImporting(false));
   };
 
   const handleDelete = async (e: MouseEvent<HTMLButtonElement>) => {
@@ -145,7 +150,11 @@ const ListQuotes: React.FC = () => {
               onClick={() => fileRef.current?.click()}
               className="w-element w-submit"
             >
-              Importar Planilha
+              {importing ? (
+                <Ring size={20} stroke={3} color="#FFFFFF" />
+              ) : (
+                "Importar Planilha"
+              )}
             </button>
           </>
         ) : (

@@ -145,7 +145,7 @@ const ListProducts: React.FC = () => {
 
   const handleExport = async (e: MouseEvent<HTMLButtonElement>) => {
     handleConfirmation({
-      title: "Importar",
+      title: "Exportar",
       description: "Deseja gerar um arquivo .xlsx?",
       onClick: async () => {
         setExporting(true);
@@ -194,7 +194,11 @@ const ListProducts: React.FC = () => {
               onClick={() => fileRef.current?.click()}
               className="w-element w-submit"
             >
-              Importar Planilha
+              {importing ? (
+                <Ring size={20} stroke={3} color="#FFFFFF" />
+              ) : (
+                "Importar Planilha"
+              )}
             </button>
           </>
         ) : (

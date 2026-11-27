@@ -83,7 +83,7 @@ const ConfirmationModal: React.FC<ConfirmationModalNode> = ({ children }) => {
             <DialogTitle className="w-element c1e6jxa c1emytx9">
               {modalProps?.title}
             </DialogTitle>
-            <Description className="w-element c1ils46z c7c7ugw">
+            <Description className="w-element c1ils46z c7c7ugw cdjndfj">
               {modalProps?.description}
             </Description>
           </div>
