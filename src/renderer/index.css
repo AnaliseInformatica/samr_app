@@ -494,6 +494,7 @@
   }
 
   span.w-table {
+    align-content: center;
     align-self: center;
     flex-grow: 1;
     flex-shrink: 0;

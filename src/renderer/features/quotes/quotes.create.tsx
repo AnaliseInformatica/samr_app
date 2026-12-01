@@ -168,10 +168,10 @@ const CreateQuotes: React.FC = () => {
       quote.suppliers.forEach((ref) => {
         const supplier =
           suppliers.find(
-            (supplier) => supplier.entity.businessName === ref.supplierId,
+            (supplier) => supplier.id.toString() === ref.supplierId,
           ) ??
           selSuppliers.find(
-            (supplier) => supplier.entity.businessName === ref.supplierId,
+            (supplier) => supplier.id.toString() === ref.supplierId,
           );
         if (supplier) map.set(supplier.id, supplier);
       }),
@@ -206,7 +206,7 @@ const CreateQuotes: React.FC = () => {
     if (id === "main-checkbox") {
       e.target.checked
         ? setCheckSupplier(
-            selSuppliers.map((supplier) => supplier.entity.businessName),
+            selSuppliers.map((supplier) => supplier.id.toString()),
           )
         : setCheckSupplier([]);
     } else {
@@ -1768,7 +1768,7 @@ const CreateQuotes: React.FC = () => {
                                                   className="w-element w-select-value-multi"
                                                 >
                                                   <span className="w-element cwl5cql c9ft7p2">
-                                                    {supplier}
+                                                    {selSuppliers.find((ref) => supplier == ref.id)?.entity.businessName}
                                                   </span>
                                                   <button
                                                     type="button"
@@ -1877,7 +1877,7 @@ const CreateQuotes: React.FC = () => {
                                             <ComboboxOption
                                               key={supplier.id.toString()}
                                               value={
-                                                supplier.entity.businessName
+                                                supplier.id.toString()
                                               }
                                               className="w-option"
                                             >
@@ -2025,7 +2025,7 @@ const CreateQuotes: React.FC = () => {
                                                                     className="w-element w-select-value-multi c1xwlf40"
                                                                   >
                                                                     <span className="w-element cwl5cql c9ft7p2">
-                                                                      {supplier}
+                                                                      {selSuppliers.find((ref) => supplier == ref.id)?.entity.businessName}
                                                                     </span>
                                                                     <button
                                                                       type="button"
@@ -2145,9 +2145,7 @@ const CreateQuotes: React.FC = () => {
                                                               <ComboboxOption
                                                                 key={supplier.id.toString()}
                                                                 value={
-                                                                  supplier
-                                                                    .entity
-                                                                    .businessName
+                                                                  supplier.id.toString()
                                                                 }
                                                                 className="w-option"
                                                               >
@@ -2266,7 +2264,7 @@ const CreateQuotes: React.FC = () => {
                                                                                   >
                                                                                     <span className="w-element cwl5cql c9ft7p2">
                                                                                       {
-                                                                                        ref.supplierId
+                                                                                        selSuppliers.find((supplier) => ref.supplierId == supplier.id)?.entity.businessName
                                                                                       }
                                                                                     </span>
                                                                                     <button
@@ -2392,9 +2390,7 @@ const CreateQuotes: React.FC = () => {
                                                                               <ComboboxOption
                                                                                 key={supplier.id.toString()}
                                                                                 value={
-                                                                                  supplier
-                                                                                    .entity
-                                                                                    .businessName
+                                                                                  supplier.id.toString()
                                                                                 }
                                                                                 className="w-option"
                                                                               >
@@ -2552,7 +2548,7 @@ const CreateQuotes: React.FC = () => {
                                                   className="w-element w-select-value-multi"
                                                 >
                                                   <span className="w-element cwl5cql c9ft7p2">
-                                                    {supplier}
+                                                    {selSuppliers.find((sel) => supplier == sel.id)?.entity.businessName}
                                                   </span>
                                                   <button
                                                     type="button"
@@ -2661,7 +2657,7 @@ const CreateQuotes: React.FC = () => {
                                             <ComboboxOption
                                               key={supplier.id.toString()}
                                               value={
-                                                supplier.entity.businessName
+                                                supplier.id.toString()
                                               }
                                               className="w-option"
                                             >
@@ -2807,7 +2803,7 @@ const CreateQuotes: React.FC = () => {
                                                                     className="w-element w-select-value-multi c1xwlf40"
                                                                   >
                                                                     <span className="w-element cwl5cql c9ft7p2">
-                                                                      {supplier}
+                                                                      {selSuppliers.find((sel) => supplier == sel.id)?.entity.businessName}
                                                                     </span>
                                                                     <button
                                                                       type="button"
@@ -2927,9 +2923,7 @@ const CreateQuotes: React.FC = () => {
                                                               <ComboboxOption
                                                                 key={supplier.id.toString()}
                                                                 value={
-                                                                  supplier
-                                                                    .entity
-                                                                    .businessName
+                                                                  supplier.id.toString()
                                                                 }
                                                                 className="w-option"
                                                               >
@@ -3047,8 +3041,8 @@ const CreateQuotes: React.FC = () => {
                                                                                     className="w-element w-select-value-multi c25dgs2d"
                                                                                   >
                                                                                     <span className="w-element cwl5cql c9ft7p2">
-                                                                                      {
-                                                                                        ref.supplierId
+                                                                                      {                                                                                    
+                                                                                        selSuppliers.find((supplier) => ref.supplierId == supplier.id)?.entity.businessName
                                                                                       }
                                                                                     </span>
                                                                                     <button
@@ -3174,9 +3168,7 @@ const CreateQuotes: React.FC = () => {
                                                                               <ComboboxOption
                                                                                 key={supplier.id.toString()}
                                                                                 value={
-                                                                                  supplier
-                                                                                    .entity
-                                                                                    .businessName
+                                                                                  supplier.id.toString()
                                                                                 }
                                                                                 className="w-option"
                                                                               >
@@ -3317,12 +3309,12 @@ const CreateQuotes: React.FC = () => {
                           <td className="w-element c1lc1c7t c1qj14bj">
                             <div className="w-element cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql">
                               <input
-                                id={supplier.entity.businessName}
+                                id={supplier.id.toString()}
                                 type="checkbox"
                                 checked={checkSupplier.includes(
-                                  supplier.entity.businessName,
+                                  supplier.id.toString(),
                                 )}
-                                value={supplier.entity.businessName}
+                                value={supplier.id.toString()}
                                 onChange={handleCheckSupplier}
                                 className="w-element w-checkbox"
                               />
@@ -3348,7 +3340,7 @@ const CreateQuotes: React.FC = () => {
                                   .find(
                                     (ref) =>
                                       ref.supplierId ===
-                                      supplier.entity.businessName,
+                                      supplier.id.toString(),
                                   )?.messageModel
                               }
                             </div>
@@ -3364,29 +3356,35 @@ const CreateQuotes: React.FC = () => {
                 <span className="czmubw1 czii5ua c4zyb2x c1ev4an9">
                   Modelos de Mensagem
                 </span>
-                <div className="w-element w-list">
-                  {templates.map((template) => (
-                    <Button
-                      id={template.name}
-                      type="button"
-                      className="w-element"
-                      onClick={handleMessageModel}
-                    >
-                      <span className="w-element w-radio-field c1xwlf40 c1hsujpy">
-                        <div className="w-element w-radio-field cmd2wlk">
-                          <p className="w-element c1ils46z c1kkwlee">
-                            {template.components.map(
-                              (component) => component.text,
-                            )}
-                          </p>
-                          <span className="w-element c9ft7p2 c1t4wgng c1ek0g2j cx3fugq">
-                            {template.name}
-                          </span>
-                        </div>
-                      </span>
-                    </Button>
-                  ))}
-                </div>
+                {loadingTemplate ? (
+                  <span className="w-element w-table">
+                    <Ring color="#34C759" />
+                  </span>
+                ) : (
+                  <div className="w-element w-list">
+                    {templates.map((template) => (
+                      <Button
+                        id={template.name}
+                        type="button"
+                        className="w-element"
+                        onClick={handleMessageModel}
+                      >
+                        <span className="w-element w-radio-field c1xwlf40 c1hsujpy">
+                          <div className="w-element w-radio-field cmd2wlk">
+                            <p className="w-element c1ils46z c1kkwlee">
+                              {template.components.map(
+                                (component) => component.text,
+                              )}
+                            </p>
+                            <span className="w-element c9ft7p2 c1t4wgng c1ek0g2j cx3fugq">
+                              {template.name}
+                            </span>
+                          </div>
+                        </span>
+                      </Button>
+                    ))}
+                  </div>
+                )}
                 <button
                   type="submit"
                   disabled={saving}

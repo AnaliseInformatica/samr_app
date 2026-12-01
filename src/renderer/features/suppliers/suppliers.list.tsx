@@ -144,7 +144,7 @@ const ListSuppliers: React.FC = () => {
       gixCode: Number(data["CÓDIGO"]) ?? null,
       email: data["E-MAIL"]?.toString().trimEnd() ?? "",
       phoneNumber1:
-        data["TELEFONE"]
+        data["WHATSAPP"]
           ?.toString()
           .trimEnd()
           .replace(/(?=\/|  ).*|^\D*0(?=\d{2}(?!\d)|\D*$)|\D/g, "") ?? "",
@@ -152,10 +152,7 @@ const ListSuppliers: React.FC = () => {
         data["TELEFONE"]
           ?.toString()
           .trimEnd()
-          .replace(
-            /\(\d+\)(?=[^\/]*\/\s*\(\d+\))| .*?(?=\/|  )|^(?!.*(?:\/|  )).*$|^\D*0(?=\d{2}(?!\d)|\D*$)|\D/g,
-            "",
-          ) ?? "",
+          .replace(/(?=\/|  ).*|^\D*0(?=\d{2}(?!\d)|\D*$)|\D/g, "") ?? "",
     }));
 
     SupplierService.importSupplier(importForm)
