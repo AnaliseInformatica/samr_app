@@ -5,6 +5,10 @@
   "description": "My Electron application description",
   "main": ".webpack/main",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnaliseInformatica/samr_app.git"
+  },
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
@@ -27,6 +31,7 @@
     "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
     "@electron-forge/plugin-fuses": "^7.11.2",
     "@electron-forge/plugin-webpack": "^7.11.2",
+    "@electron-forge/publisher-github": "^8.0.1",
     "@electron/fuses": "^1.8.0",
     "@svgr/webpack": "^8.1.0",
     "@types/react": "^19.2.18",
@@ -35,6 +40,7 @@
     "@typescript-eslint/parser": "^5.62.0",
     "@vercel/webpack-asset-relocator-loader": "^1.7.3",
     "css-loader": "^6.11.0",
+    "dotenv-webpack": "^9.0.0",
     "electron": "44.2.0",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.32.0",
@@ -47,6 +53,7 @@
   "dependencies": {
     "@headlessui/react": "^2.2.10",
     "axios": "^1.20.0",
+    "dotenv": "^18.0.10",
     "electron-squirrel-startup": "^1.0.1",
     "electron-store": "^8.2.0",
     "jwt-decode": "^4.0.0",
@@ -55,6 +62,7 @@
     "react-dom": "^19.2.8",
     "react-imask": "^7.6.1",
     "react-router-dom": "^7.18.3",
+    "update-electron-app": "^3.3.0",
     "uuid": "^14.0.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }

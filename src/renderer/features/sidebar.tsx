@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import SARMLogo from "../../assets/SAMR_logo.jpg";
+import SARMLogo from "../../assets/SAMR_logo.png";
 
 const Sidebar: React.FC = () => {
   return (
