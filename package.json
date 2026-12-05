@@ -1,8 +1,8 @@
 {
-  "name": "samr_app",
-  "productName": "samr_app",
-  "version": "1.0.0",
-  "description": "My Electron application description",
+  "name": "samr-app",
+  "productName": "SAMR",
+  "version": "0.0.2",
+  "description": "Sistema Automatizado de Mensagens de Rotina",
   "main": ".webpack/main",
   "private": true,
   "repository": {
