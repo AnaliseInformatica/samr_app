@@ -16,6 +16,7 @@ import { rendererConfig } from "./webpack.renderer.config";
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
+    executableName: "SAMR",
     icon: "./src/assets/SAMR_logo",
   },
   rebuildConfig: {},
@@ -30,6 +31,7 @@ const config: ForgeConfig = {
       },
     }),
     new MakerDeb({
+
       options: {
         icon: "./src/assets/SAMR_logo.png",
       },
