@@ -16,26 +16,16 @@ import { rendererConfig } from "./webpack.renderer.config";
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
-    executableName: "SAMR",
+    name: "SAMR",
+    executableName: "samr-app",
     icon: "./src/assets/SAMR_logo",
   },
   rebuildConfig: {},
   makers: [
-    new MakerSquirrel({
-      setupIcon: "./src/assets/SAMR_logo.ico",
-    }),
+    new MakerSquirrel({}),
     new MakerZIP({}, ["darwin"]),
-    new MakerRpm({
-      options: {
-        icon: "./src/assets/SAMR_logo.png",
-      },
-    }),
-    new MakerDeb({
-
-      options: {
-        icon: "./src/assets/SAMR_logo.png",
-      },
-    }),
+    new MakerRpm({}),
+    new MakerDeb({}),
   ],
   publishers: [
     {
