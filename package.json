@@ -1,13 +1,13 @@
 {
   "name": "samr-app",
   "productName": "SAMR",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Sistema Automatizado de Mensagens de Rotina",
   "main": ".webpack/main",
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/AnaliseInformatica/samr_app.git"
+    "url": "https://github.com/AnaliseInformatica/samr_app"
   },
   "scripts": {
     "start": "electron-forge start",
