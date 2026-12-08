@@ -1,6 +1,9 @@
 name: Publish and Release App
 
-on: push
+on:
+  push:
+    tags:
+      - 'v*'
 
 jobs:
   release:
