@@ -150,7 +150,6 @@ const CreateQuotes: React.FC = () => {
     selProducts.forEach((selProduct) =>
       map.set(selProduct.productMetric.id, {
         productMetricId: selProduct.productMetric.id,
-        userId: user?.id ?? "",
         suppliers: map.get(selProduct.productMetric.id)?.suppliers ?? [],
         quantity:
           map.get(selProduct.productMetric.id)?.quantity ??

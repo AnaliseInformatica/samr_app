@@ -1,7 +1,7 @@
 {
   "name": "samr-app",
   "productName": "SAMR",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Sistema Automatizado de Mensagens de Rotina",
   "main": ".webpack/main",
   "private": true,
