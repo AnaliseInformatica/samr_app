@@ -7,6 +7,7 @@ const preload = {
   set_token: (token: string) => ipcRenderer.invoke("auth:set-token", token),
   get_user: () => ipcRenderer.invoke("auth:get-user"),
   set_user: (user: string) => ipcRenderer.invoke("auth:set-user", user),
+  get_api_url: () => ipcRenderer.invoke("config:get-api-url"),
 };
 
 contextBridge.exposeInMainWorld("electron", preload);

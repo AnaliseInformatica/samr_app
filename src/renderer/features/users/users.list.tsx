@@ -9,9 +9,15 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { UUIDTypes } from "uuid";
-import Pagination from "../../components/pagination";
+import Plus from "../../../assets/plus.svg";
+import Filter from "../../components/filter.button";
+import Pagination from "../../components/pagination.component";
+import SearchBar from "../../components/search-bar.input";
+import TableDelete from "../../components/table-delete.button";
+import TableEdit from "../../components/table-edit.button";
 import { useConfirmationModalContext } from "../../confirmation.modal";
 import { parseRoleValue } from "../../enums/roles.enum";
+import { useNavbarContext } from "../../navbar";
 import UsersService from "../../services/users.service";
 import PaginationHeader from "../../types/pagination.header";
 import PaginationRequest from "../../types/pagination.request";
@@ -20,11 +26,28 @@ import ResponseUserDTO from "../../types/users/response-user.dto";
 const ListUsers: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
+  const { setProps } = useNavbarContext();
   const [loading, setLoading] = useState<boolean>(true);
   const [users, setUsers] = useState<ResponseUserDTO[]>([]);
-  const [checkboxes, setCheckboxes] = useState<string[]>([]);
   const [pagination, setPagination] = useState<PaginationRequest>({});
   const [pageHeader, setPageHeader] = useState<PaginationHeader>({});
+
+  useEffect(
+    () =>
+      setProps(() => ({
+        title: "Usuários",
+        action: (
+          <Link
+            to="/users/create"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90"
+          >
+            <Plus className="h-4 w-4" />
+            Cadastrar Usuário
+          </Link>
+        ),
+      })),
+    [setProps],
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -41,7 +64,7 @@ const ListUsers: React.FC = () => {
         })
         .catch((error) =>
           handleConfirmation({
-            title: "Erro",
+            title: "ERRO",
             description: `${error.response?.data?.message ?? error}`,
             onClick: () => navigate(0),
             onClose: () => navigate(0),
@@ -52,38 +75,20 @@ const ListUsers: React.FC = () => {
     return () => clearTimeout(timer);
   }, [pagination]);
 
-  const handleCheckbox = (e: ChangeEvent<HTMLInputElement>) => {
-    const id: string = e.target.id;
-    const value: string = e.target.value;
-
-    if (id === "main-checkbox") {
-      e.target.checked
-        ? setCheckboxes(users.map((user) => user.id.toString()))
-        : setCheckboxes([]);
-    } else {
-      checkboxes.includes(value)
-        ? setCheckboxes((id) => id.filter((i) => i !== value))
-        : setCheckboxes([...checkboxes, value]);
-    }
-  };
-
   const handleDelete = async (e: MouseEvent<HTMLButtonElement>) => {
     const id: UUIDTypes = e.currentTarget.id;
 
     handleConfirmation({
-      title: "Excluir",
+      title: "EXCLUIR",
       description: "Tem certeza de que deseja excluir?",
       onClick: async () => {
         await UsersService.deleteUser(id)
-          .then(() => {
-            setUsers((user) => user.filter((value) => value.id !== id));
-            setCheckboxes((checkbox) =>
-              checkbox.filter((value) => value !== id),
-            );
-          })
+          .then(() =>
+            setUsers((user) => user.filter((value) => value.id !== id)),
+          )
           .catch((error) =>
             handleConfirmation({
-              title: "Erro",
+              title: "ERRO",
               description: `${error.response?.data?.message ?? error}`,
             }),
           );
@@ -91,218 +96,98 @@ const ListUsers: React.FC = () => {
     });
   };
 
+  const handleChangeSearchBar = (
+    e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
+    const value = e.currentTarget.value;
+
+    setPagination({
+      ...pagination,
+      page: 0,
+      query: value,
+    });
+  };
+
   const handlePagination = useCallback((pagination: PaginationRequest) => {
     setPagination(pagination);
   }, []);
 
-  return (
-    <div className="w-element w-content">
-      <div className="w-element w-header cmd2wlk c121tlhc">
-        <h1 className="w-element w-header-title crhhkps">Usuários</h1>
-        <Link className="w-element w-link" to="../create">
-          Cadastrar Usuário
-        </Link>
+  return loading ? (
+    <section className="flex grow shrink-0 items-center justify-center">
+      <Ring color="#34C759" />
+    </section>
+  ) : (
+    <section className="flex flex-col grow shrink-0 rounded-2xl border border-border bg-card shadow-card">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border p-4">
+        <SearchBar value={pagination.query} onChange={handleChangeSearchBar} />
+        <Filter />
       </div>
-      <div className="w-element w-main cmd2wlk">
-        <div className="w-element cxfmyo2 c1vfnlsf cnwfd0r">
-          <div className="w-element ck9e0qn c1htkds2 cxfmyo2">
-            <input
-              placeholder="Pesquisar"
-              value={pagination.query}
-              onChange={(e) =>
-                setPagination({
-                  ...pagination,
-                  query: e.target.value,
-                })
-              }
-              className="w-element w-input chs410s"
-            />
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-element cx3fugq c10v9x cjbuava c7c7ugw c16qm41d lucide lucide-search-icon lucide-search"
-            >
-              <path d="m21 21-4.34-4.34" className="w-element"></path>
-              <circle cx="11" cy="11" r="8" className="w-element"></circle>
-            </svg>
-          </div>
-          <button className="w-element w-icon c1p2fx3l">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-element c6nlx0z c10v9x cjbuava c16qm41d cgq12ug lucide lucide-funnel-icon lucide-funnel"
-            >
-              <path
-                d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
-                className="w-element"
-              ></path>
-            </svg>
-          </button>
-        </div>
-        <div className="w-element w-table">
-          {loading ? (
-            <span className="w-element w-table">
-              <Ring color="#34C759" />
-            </span>
-          ) : users.length <= 0 ? (
-            <span className="w-element w-table c1i620pb c7c7ugw">
-              Nenhum produto cadastrado
-            </span>
-          ) : (
-            <table className="w-element">
-              <thead className="w-element cmd2wlk">
-                <tr className="w-element cwxgsz">
-                  <td className="w-element c1lc1c7t c1qj14bj">
-                    <div className="cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql cwxgsz">
-                      <input
-                        id="main-checkbox"
-                        type="checkbox"
-                        checked={checkboxes.length === users.length}
-                        onChange={handleCheckbox}
-                        className="w-element w-checkbox"
-                      />
+      <div className="flex grow shrink-0 w-px h-px min-w-full max-h-full overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="sticky top-0 bg-card">
+            <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+              <th className="px-5 py-3 font-medium">Nome Completo</th>
+              <th className="px-5 py-3 font-medium">E-Mail</th>
+              <th className="px-5 py-3 font-medium">Função</th>
+              <th className="w-12"></th>
+              <th className="w-12"></th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.length <= 0 ? (
+              <tr className="border-t border-border">
+                <td className="text-center" colSpan={5}>
+                  <span className="px-5 py-3.5 text-muted-foreground">
+                    Nenhum produto encontrado
+                  </span>
+                </td>
+              </tr>
+            ) : (
+              users.map((user) => (
+                <tr
+                  key={user.id.toString()}
+                  className="h-px border-t border-border transition-colors hover:bg-accent/40"
+                >
+                  <td className="px-5 py-3.5 font-medium h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {user.displayName}
                     </div>
                   </td>
-                  <th className="w-element">Nome Completo</th>
-                  <th className="w-element">E-Mail</th>
-                  <th className="w-element">Função</th>
-                  <td className="w-element c1lc1c7t"></td>
-                  <td className="w-element c1lc1c7t"></td>
-                </tr>
-              </thead>
-              <tbody className="w-element">
-                {users.map((user) => (
-                  <tr key={user.id.toString()} className="w-element cwxgsz">
-                    <td className="w-element c1lc1c7t c1qj14bj">
-                      <div className="w-element cxfmyo2 c1hmfqf2 c1qq6zm2 cwl5cql">
-                        <input
-                          id={user.id.toString()}
-                          type="checkbox"
-                          checked={checkboxes.includes(user.id.toString())}
-                          value={user.id.toString()}
-                          onChange={handleCheckbox}
-                          className="w-element w-checkbox"
-                        />
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">{user.displayName}</div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">{user.email}</div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {parseRoleValue(user.role.role)}
-                      </div>
-                    </td>
-                    <td className="w-element c1lc1c7t c1qj14bj">
-                      <button
-                        className="w-element w-icon ckiopt4"
-                        id={user.id.toString()}
-                        type="button"
-                        onClick={() => navigate("../edit", { state: user })}
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="w-element c10v9x cjbuava c1pg04ir c16qm41d lucide lucide-square-pen-icon lucide-square-pen"
-                        >
-                          <path
-                            d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
-                            className="w-element"
-                          ></path>
-                          <path
-                            d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"
-                            className="w-element"
-                          ></path>
-                        </svg>
-                      </button>
-                    </td>
-                    <td className="w-element c1lc1c7t c1qj14bj">
-                      <button
-                        id={user.id.toString()}
-                        type="button"
-                        onClick={handleDelete}
-                        className="w-element w-icon c1g20eth"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="w-element c10v9x cjbuava ckrawjt c16qm41d lucide lucide-square-x-icon lucide-square-x"
-                        >
-                          <rect
-                            width="18"
-                            height="18"
-                            x="3"
-                            y="3"
-                            rx="2"
-                            ry="2"
-                            className="w-element"
-                          ></rect>
-                          <path d="m15 9-6 6" className="w-element"></path>
-                          <path d="m9 9 6 6" className="w-element"></path>
-                        </svg>
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-                <tr className="w-element"></tr>
-              </tbody>
-              <tfoot className="w-element cmd2wlk">
-                <tr className="w-element cwxgsz">
-                  <td className="w-element" colSpan={6}>
-                    <div className="w-element w-tfoot">
-                      <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
-                        Mostrando {1 + 20 * pageHeader.current_page!} a{" "}
-                        {20 * pageHeader.current_page! + pageHeader.page_size!}{" "}
-                        de {pageHeader.total_elements} resultados
-                      </span>
-                      <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
-                        <Pagination
-                          currentPage={pageHeader.current_page!}
-                          totalPages={pageHeader.total_pages!}
-                          pagination={pagination}
-                          setPagination={handlePagination}
-                        />
-                      </div>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {user.email}
                     </div>
                   </td>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {parseRoleValue(user.role.role)}
+                    </div>
+                  </td>
+                  <TableEdit
+                    id={user.id.toString()}
+                    to="/users/edit"
+                    state={user}
+                  />
+                  <TableDelete id={user.id.toString()} onClick={handleDelete} />
                 </tr>
-              </tfoot>
-            </table>
-          )}
-        </div>
+              ))
+            )}
+            <tr></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+      <div className="flex items-center justify-between border-t border-border px-5 py-3 text-xs text-muted-foreground">
+        <span>
+          {`Mostrando ${1 + 20 * pageHeader.current_page!} a ${20 * pageHeader.current_page! + pageHeader.page_size!} de ${pageHeader.total_elements} resultados`}
+        </span>
+        <Pagination
+          currentPage={pageHeader.current_page!}
+          totalPages={pageHeader.total_pages!}
+          pagination={pagination}
+          setPagination={handlePagination}
+        />
+      </div>
+    </section>
   );
 };
 

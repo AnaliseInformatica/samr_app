@@ -10,7 +10,7 @@ interface RequestWeeklyImportDTO {
   toBuy: number;
   lastBought: number;
   lastValueSpend: number;
-  lastBoughtAt: Date;
+  lastBoughtAt: Date | null;
 }
 
 export default RequestWeeklyImportDTO;

@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import LockKeyhole from "../../assets/lock-keyhole.svg";
+import Mail from "../../assets/mail.svg";
+import MessageSquareText from "../../assets/message-square-text.svg";
+import FieldInput from "../components/field.input";
 import { useConfirmationModalContext } from "../confirmation.modal";
 import AuthService from "../services/auth.service";
 import PreSignInDTO from "../types/auth/pre-sign-in-dto";
@@ -8,6 +12,7 @@ import RequestSignInDTO from "../types/auth/request-sing-in.dto";
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
+  const [saving, setSaving] = useState<boolean>(false);
   const [sentAccessCode, setSentAccessCode] = useState<boolean>(false);
   const [formData, setFormData] = useState<RequestSignInDTO>({
     email: "",
@@ -15,9 +20,9 @@ const Login: React.FC = () => {
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
+    const { id, value } = e.target;
 
-    setFormData({ ...formData, [name]: value });
+    setFormData({ ...formData, [id]: value });
   };
 
   const handleSubmit = async (e: React.SubmitEvent) => {
@@ -32,7 +37,7 @@ const Login: React.FC = () => {
         })
         .catch((error) =>
           handleConfirmation({
-            title: "Erro",
+            title: "ERRO",
             description: `${error.response?.data?.message ?? error}`,
           }),
         );
@@ -41,116 +46,68 @@ const Login: React.FC = () => {
         email: formData.email,
       };
 
+      setSaving(true);
       await AuthService.sendCode(data)
-        .then(() => setSentAccessCode(true))
+        .then(() => {
+          setSentAccessCode(true);
+          handleConfirmation({
+            title: "CÓDIGO ENVIADO",
+            description:
+              "Um código de acesso foi enviado para o seu e-mail. Confira a caixa de span.",
+          });
+        })
         .catch((error) =>
           handleConfirmation({
-            title: "Erro",
+            title: "ERRO",
             description: `${error.response?.data?.message ?? error}`,
           }),
-        );
+        )
+        .finally(() => setSaving(false));
     }
   };
 
   return (
-    <div className="w-element cxfmyo2 c1hmfqf2 c1qq6zm2 c17lvbd0 c1s1eeqv">
-      <div className="w-element cakzhz0 c1h6bdsi cq2svbw c1hmfqf2 c1qq6zm2 cxfmyo2 c12eimu1 cjjz7rd c1up9ot0">
-        <div className="w-element cmd2wlk cf1241m c1fz61x2 c1fk107p c1b2cy0s c1e6jxa czii5ua c16djcns c1bscqbg chckrb8 csb2mrn c1o7ok59 c1clp6tj c16jd786 c6qade2">
-          Bem Vindo.
-          <br />
-          Faça Login na sua Conta.
+    <div className="samr-login-backdrop flex min-h-screen items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-border/60 bg-card p-8 shadow-2xl">
+        <div className="mb-7 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+            <MessageSquareText className="h-6 w-6" />
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            SAMR
+          </h1>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Sistema Automatizado de Mensagens de Rotina
+          </p>
         </div>
-        <div className="w-element cmd2wlk c1bscqbg chckrb8 csb2mrn c1o7ok59 cakzhz0 cxfmyo2 ck9e0qn c1htkds2 c1clp6tj c17jjolh">
-          <form
-            onSubmit={handleSubmit}
-            className="w-element cxfmyo2 cakzhz0 c1inbx50 c10hqv7b cyegpwc"
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <FieldInput
+            id="email"
+            type="text"
+            maxLength={255}
+            value={formData.email}
+            onChange={handleChange}
+            icon={Mail}
+          />
+          {sentAccessCode && (
+            <FieldInput
+              id="code"
+              type="text"
+              maxLength={6}
+              value={formData.code}
+              onChange={handleChange}
+              icon={LockKeyhole}
+            />
+          )}
+          <button
+            id="submit"
+            type="submit"
+            disabled={saving}
+            className="mt-4 w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
           >
-            <div className="w-element cxfmyo2 c1vfnlsf cnwfd0r cakzhz0">
-              <div className="w-element c1xwlf40 c1rxl9fw c13azrqf c1hhqcpg c136rrbc cxfmyo2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-element cx3fugq c10v9x cjbuava cilp93e c16qm41d lucide lucide-mail-icon lucide-mail"
-                >
-                  <path
-                    d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"
-                    className="w-element"
-                  ></path>
-                  <rect
-                    x="2"
-                    y="4"
-                    width="20"
-                    height="16"
-                    rx="2"
-                    className="w-element"
-                  ></rect>
-                </svg>
-                <input
-                  name="email"
-                  type="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 c1rxl9fw c13azrqf c1hhqcpg c136rrbc cwxgsz ctsx64m chs410s ck9e0qn c1htkds2 c1s9x3f0"
-                />
-              </div>
-              {sentAccessCode ? (
-                <div className="w-element c1xwlf40 c1rxl9fw c13azrqf c1hhqcpg c136rrbc cxfmyo2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-element cx3fugq c10v9x cjbuava cilp93e c16qm41d lucide lucide-lock-keyhole-icon lucide-lock-keyhole"
-                  >
-                    <circle
-                      cx="12"
-                      cy="16"
-                      r="1"
-                      className="w-element"
-                    ></circle>
-                    <rect
-                      x="3"
-                      y="10"
-                      width="18"
-                      height="12"
-                      rx="2"
-                      className="w-element"
-                    ></rect>
-                    <path
-                      d="M7 10V7a5 5 0 0 1 10 0v3"
-                      className="w-element"
-                    ></path>
-                  </svg>
-                  <input
-                    name="code"
-                    type="text"
-                    value={formData.code}
-                    onChange={handleChange}
-                    className="w-element c3w2heb ctl7fcp c1dousxs c1nnmki5 c1rxl9fw c13azrqf c1hhqcpg c136rrbc cwxgsz ctsx64m chs410s ck9e0qn c1htkds2 c1s9x3f0"
-                  />
-                </div>
-              ) : null}
-            </div>
-            <button
-              type="submit"
-              className="w-element cjdogvm c3w2heb ctl7fcp c1dousxs c1nnmki5 c142tzk3    c1bqls29 c1ebnxwh c15glkup cb6bwi9 cjjz7rd c1up9ot0 czii5ua c1qbf4nm czmubw1 cwl5cql c1fz61x2 c1b2cy0s cwxgsz c148i5zf c1f66oib c162qxl4 c1o1z475"
-            >
-              Entrar
-            </button>
-          </form>
-        </div>
+            Entrar
+          </button>
+        </form>
       </div>
     </div>
   );

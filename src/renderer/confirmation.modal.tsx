@@ -76,21 +76,21 @@ const ConfirmationModal: React.FC<ConfirmationModalNode> = ({ children }) => {
       <Dialog
         open={isOpen}
         onClose={handleClose}
-        className="w-element cx3fugq c1ek0g2j c2ke4db c1t4wgng c1ev4an9 cxfmyo2 c1hmfqf2 c1qq6zm2 c1kioyyu"
+        className="absolute inset-0 z-50 flex items-center justify-center bg-black/30 px-4 py-12"
       >
-        <DialogPanel className="w-element w-modal">
-          <div className="w-element w-confirmation">
-            <DialogTitle className="w-element c1e6jxa c1emytx9">
+        <DialogPanel className="flex flex-col max-h-full max-w-md gap-7 rounded-2xl bg-card p-8 shadow-2xl">
+          <div className="flex flex-col overflow-auto px-2">
+            <DialogTitle className="text-center text-xl font-bold tracking-tight text-foreground">
               {modalProps?.title}
             </DialogTitle>
-            <Description className="w-element c1ils46z c7c7ugw cdjndfj">
+            <Description className="whitespace-break-spaces mt-5 text-sm text-muted-foreground">
               {modalProps?.description}
             </Description>
           </div>
           <button
             ref={buttonRef}
             onClick={handleConfirm}
-            className="w-element w-submit cwl5cql c73nd78"
+            className="mt-4 w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
           >
             Confirmar
           </button>
