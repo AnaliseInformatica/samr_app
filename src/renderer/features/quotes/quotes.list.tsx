@@ -10,8 +10,13 @@ import {
 } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { read, utils } from "xlsx";
-import Pagination from "../../components/pagination";
+import Sheet from "../../../assets/sheet.svg";
+import Delete from "../../components/delete.button";
+import Filter from "../../components/filter.button";
+import Pagination from "../../components/pagination.component";
+import SearchBar from "../../components/search-bar.input";
 import { useConfirmationModalContext } from "../../confirmation.modal";
+import { useNavbarContext } from "../../navbar";
 import ImportsService from "../../services/imports.service";
 import RequestWeeklyImportDTO from "../../types/imports/request-weekly-import.dto";
 import ResponseWeeklyImportDTO from "../../types/imports/response-weekly-import.dto";
@@ -21,12 +26,61 @@ import PaginationRequest from "../../types/pagination.request";
 const ListQuotes: React.FC = () => {
   const navigate = useNavigate();
   const handleConfirmation = useConfirmationModalContext();
+  const { setProps } = useNavbarContext();
   const fileRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState<boolean>(true);
+  const [deleting, setDeleting] = useState<boolean>(false);
   const [importing, setImporting] = useState<boolean>(false);
-  const [weeklyImport, setWeeklyImport] = useState<ResponseWeeklyImportDTO[]>([], );
+  const [weeklyImport, setWeeklyImport] = useState<ResponseWeeklyImportDTO[]>(
+    [],
+  );
   const [pagination, setPagination] = useState<PaginationRequest>({});
   const [pageHeader, setPageHeader] = useState<PaginationHeader>({});
+
+  useEffect(
+    () =>
+      setProps(() => ({
+        title: "Cotações",
+        action:
+          !loading && weeklyImport.length === 0 ? (
+            <>
+              <input
+                hidden
+                type="file"
+                ref={fileRef}
+                multiple={false}
+                accept=".csv, .xlsx, .xls"
+                onChange={handleImport}
+              ></input>
+              <button
+                type="button"
+                disabled={importing}
+                onClick={() => fileRef.current?.click()}
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90"
+              >
+                {importing ? (
+                  <Ring size={20} stroke={3} color="#FFFFFF" />
+                ) : (
+                  <>
+                    <Sheet className="h-4 w-4" />
+                    Importar Planilha
+                  </>
+                )}
+              </button>
+            </>
+          ) : (
+            <Link
+              to="quotes/create"
+              state={weeklyImport}
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-sm hover:opacity-90"
+            >
+              <Sheet className="h-4 w-4" />
+              Solicitar Cotação
+            </Link>
+          ),
+      })),
+    [setProps, loading, importing],
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -43,7 +97,7 @@ const ListQuotes: React.FC = () => {
         })
         .catch((error) =>
           handleConfirmation({
-            title: "Erro",
+            title: "ERRO",
             description: `${error.response?.data?.message ?? error}`,
             onClick: () => navigate(0),
             onClose: () => navigate(0),
@@ -60,306 +114,212 @@ const ListQuotes: React.FC = () => {
 
   const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
     setImporting(true);
-    const file = await e.target.files?.[0].arrayBuffer();
 
-    if (!file) {
+    try {
+      const file = await e.target.files?.[0].arrayBuffer();
+
+      if (!file) {
+        setImporting(false);
+        return;
+      }
+
+      const workbook = read(file);
+      const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+      const raw_data = utils.sheet_to_json(worksheet);
+
+      const importForm: RequestWeeklyImportDTO[] = raw_data
+        .map((data: any) => ({
+          gixCode: Number(String(data["CÓDIGO"] ?? "").trim()),
+          brandId: data["MARCA"]?.toString().trimEnd() ?? "",
+          lineId: data["LINHA"]?.toString().trimEnd() ?? "",
+          familyId: data["FAMILIA"]?.toString().trimEnd() ?? "",
+          factoryCode: data["CÓDIGO  DE FÁBRICA"]?.toString().trimEnd() ?? "",
+          description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
+          priority: data["ABC"]?.toString().trimEnd() ?? "",
+          storage: Number(String(data["ESTOQUEDISPONÍVEL"] ?? "").trim()),
+          toBuy: Number(String(data["NECES"] ?? "").trim()),
+          lastBought: Number(String(data["QTDEÚLT.COMPRA"] ?? "").trim()),
+          lastValueSpend: data["VALORÚLT.COMPRA"]?.toString().trimEnd() ?? "",
+          lastBoughtAt: data["DATA ÚLT.COMPRA"]
+            ? new Date(
+                (data["DATA ÚLT.COMPRA"] - 25569) * 86400 * 1000 + 10800000,
+              )
+            : null,
+        }))
+        .filter(({ toBuy }) => Number.isFinite(toBuy) && toBuy > 0);
+
+      ImportsService.weeklyImport(importForm)
+        .then(() =>
+          handleConfirmation({
+            title: "IMPORTAÇÃO",
+            description: "Importação realizada com Sucesso",
+            onClick: () => navigate(0),
+            onClose: () => navigate(0),
+          }),
+        )
+        .catch((error) =>
+          handleConfirmation({
+            title: "ERRO",
+            description: `${error.response?.data?.message ?? error}`,
+          }),
+        );
+    } catch (error) {
+      handleConfirmation({
+        title: "ERRO",
+        description: String(error),
+      });
+    } finally {
       setImporting(false);
-      return;
     }
-
-    const workbook = read(file);
-    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-    const raw_data = utils.sheet_to_json(worksheet);
-
-    const importForm: RequestWeeklyImportDTO[] = raw_data
-      .filter((data: any) => data["NECES"] != 0)
-      .map((data: any) => ({
-        gixCode: Number(data["CÓDIGO"]) ?? null,
-        brandId: data["Marca"]?.toString().trimEnd() ?? "",
-        lineId: data["Linha"]?.toString().trimEnd() ?? "",
-        familyId: data["Familia"]?.toString().trimEnd() ?? "",
-        factoryCode: data["CÓDIGO  DE FÁBRICA"]?.toString().trimEnd() ?? "",
-        description: data["DESCRIÇÃO"]?.toString().trimEnd() ?? "",
-        priority: data["ABC"]?.toString().trimEnd() ?? "",
-        storage: Number(data["ESTOQUEDISPONÍVEL"]) ?? null,
-        toBuy: Number(data["NECES"]) ?? null,
-        lastBought: Number(data["QTDEÚLT.COMPRA"]) ?? null,
-        lastValueSpend: data["VALORÚLT.COMPRA"]?.toString().trimEnd() ?? "",
-        lastBoughtAt: new Date(
-          (data["DATA ÚLT.COMPRA"] - 25569) * 86400 * 1000 + 10800000,
-        ),
-      }));
-
-    ImportsService.weeklyImport(importForm)
-      .then(() =>
-        handleConfirmation({
-          title: "Importação realizada com Sucesso",
-          onClick: () => navigate(0),
-          onClose: () => navigate(0),
-        }),
-      )
-      .catch((error) =>
-        handleConfirmation({
-          title: "Erro de Importação",
-          description: `${error.response?.data?.message ?? error}`,
-          onClick: () => navigate(0),
-          onClose: () => navigate(0),
-        }),
-      )
-      .finally(() => setImporting(false));
   };
 
   const handleDelete = async (e: MouseEvent<HTMLButtonElement>) => {
     handleConfirmation({
-      title: "Excluir planilha Semanal",
+      title: "EXCLUIR",
       description:
         "Tem certeza de que deseja excluir a planilha semanal.\n\nCaso tenha feito algum cotação, a exclusão não será possível.",
       onClick: async () => {
+        setDeleting(true);
         await ImportsService.deleteWeeklyImport()
           .then(() => navigate(0))
           .catch((error) =>
             handleConfirmation({
-              title: "Erro",
+              title: "ERRO",
               description: `${error.response?.data?.message ?? error}`,
               onClick: () => navigate(0),
               onClose: () => navigate(0),
             }),
-          );
+          )
+          .finally(() => setDeleting(false));
       },
     });
   };
 
-  return (
-    <div className="w-element w-content">
-      <div className="w-element w-header cmd2wlk c121tlhc">
-        <h1 className="w-element w-header-title crhhkps">Compras</h1>
-        {loading ? (
-          <></>
-        ) : weeklyImport.length === 0 ? (
-          <>
-            <input
-              hidden
-              type="file"
-              ref={fileRef}
-              multiple={false}
-              accept=".csv, .xlsx, .xls"
-              onChange={handleImport}
-            ></input>
-            <button
-              type="button"
-              onClick={() => fileRef.current?.click()}
-              className="w-element w-submit"
-            >
-              {importing ? (
-                <Ring size={20} stroke={3} color="#FFFFFF" />
-              ) : (
-                "Importar Planilha"
-              )}
-            </button>
-          </>
-        ) : (
-          <Link
-            to="../create"
-            state={{ state: weeklyImport }}
-            className="w-element w-link"
-          >
-            Solicitar Cotação
-          </Link>
+  const handleChangeSearchBar = (
+    e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
+    const value = e.currentTarget.value;
+
+    setPagination({
+      ...pagination,
+      page: 0,
+      query: value,
+    });
+  };
+
+  return loading ? (
+    <section className="flex grow shrink-0 items-center justify-center">
+      <Ring color="#34C759" />
+    </section>
+  ) : (
+    <section className="flex flex-col grow shrink-0 rounded-2xl border border-border bg-card shadow-card">
+      <div className="flex flex-wrap items-center gap-3 border-b border-border p-4">
+        <SearchBar value={pagination.query} onChange={handleChangeSearchBar} />
+        <Filter />
+        {weeklyImport.length !== 0 && (
+          <Delete disabled={deleting} onClick={handleDelete} />
         )}
       </div>
-      <div className="w-element w-main cmd2wlk">
-        <div className="w-element cxfmyo2 c1vfnlsf cnwfd0r">
-          <div className="w-element ck9e0qn c1htkds2 cxfmyo2">
-            <input
-              placeholder="Pesquisar"
-              value={pagination.query}
-              onChange={(e) =>
-                setPagination({
-                  ...pagination,
-                  query: e.target.value,
-                })
-              }
-              className="w-element w-input chs410s"
-            />
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-element cx3fugq c10v9x cjbuava c7c7ugw c16qm41d lucide lucide-search-icon lucide-search"
-            >
-              <path d="m21 21-4.34-4.34" className="w-element"></path>
-              <circle cx="11" cy="11" r="8" className="w-element"></circle>
-            </svg>
-          </div>
-          <button className="w-elemen w-icon c1p2fx3l">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-element c6nlx0z c10v9x cjbuava c16qm41d cgq12ug lucide lucide-funnel-icon lucide-funnel"
-            >
-              <path
-                d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"
-                className="w-element"
-              ></path>
-            </svg>
-          </button>
-        </div>
-        <div className="w-element w-table">
-          {loading ? (
-            <span className="w-element w-table">
-              <Ring color="#34C759" />
-            </span>
-          ) : weeklyImport.length <= 0 ? (
-            <span className="w-element w-table c1i620pb c7c7ugw">
-              Importe a planilha da semana
-            </span>
-          ) : (
-            <table className="w-element">
-              <thead className="w-element cmd2wlk">
-                <tr className="w-element cwxgsz">
-                  <th className="w-element">Produto</th>
-                  <th className="w-element">Marca</th>
-                  <th className="w-element">Cod. Fábrica</th>
-                  <th className="w-element">Prioridade</th>
-                  <th className="w-element">Estoque</th>
-                  <th className="w-element">Comprar</th>
-                  <th className="w-element">Cotado</th>
-                </tr>
-              </thead>
-              <tbody className="w-element">
-                {weeklyImport.map((weeklyData) => (
-                  <tr
-                    key={weeklyData.product.id.toString()}
-                    className="w-element cwxgsz c1p2fx3l"
-                  >
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.product.description}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.product.brand.name}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.product.factoryCode}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.product.productMetric?.priority}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.product.productMetric?.storage}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.product.productMetric?.toBuy}
-                      </div>
-                    </td>
-                    <td className="w-element c151fdjx cwpsqcj c29fjnd">
-                      <div className="w-row c1ils46z">
-                        {weeklyData.quotes?.reduce(
+      <div className="flex grow shrink-0 w-px h-px min-w-full max-h-full overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="sticky top-0 bg-card">
+            <tr className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+              <th className="px-5 py-3 font-medium">Produto</th>
+              <th className="px-5 py-3 font-medium">Marca</th>
+              <th className="px-5 py-3 font-medium">Cod. Fábrica</th>
+              <th className="px-5 py-3 font-medium">Prioridade</th>
+              <th className="px-5 py-3 font-medium">Estoque</th>
+              <th className="px-5 py-3 font-medium">Comprar</th>
+              <th className="px-5 py-3 font-medium">Cotado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {weeklyImport.length <= 0 ? (
+              <tr className="border-t border-border">
+                <td className="text-center" colSpan={7}>
+                  <span className="px-5 py-3.5 text-muted-foreground">
+                    Importe a planilha da semana
+                  </span>
+                </td>
+              </tr>
+            ) : (
+              weeklyImport.map((weeklyData) => (
+                <tr
+                  key={weeklyData.product.id.toString()}
+                  className="h-px border-t border-border transition-colors hover:bg-accent/40"
+                >
+                  <td className="px-5 py-3.5 font-medium h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.product.description}
+                    </div>
+                  </td>
+                  <td className="px-5 py-3.5 font-medium h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.product.brand.name}
+                    </div>
+                  </td>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.product.factoryCode}
+                    </div>
+                  </td>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.product.productMetric?.priority}
+                    </div>
+                  </td>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.product.productMetric?.storage}
+                    </div>
+                  </td>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.product.productMetric?.toBuy}
+                    </div>
+                  </td>
+                  <td className="px-5 py-3.5 text-muted-foreground h-[inherit] max-w-2xs min-w-min">
+                    <div className="line-clamp-2 overflow-hidden">
+                      {weeklyData.quotes?.reduce(
                           (a, c) => a + c.quantity,
                           0,
                         ) >= weeklyData.product.productMetric?.toBuy ? (
-                          <div className="w-element c18gl1a0 c15p1pqu c1ppswv5 c142tzk3    c1hsujpy cao8p9j">
+                          <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium bg-positive-soft text-positive border-positive/25">
                             Sim
                           </div>
                         ) : weeklyData.quotes?.reduce(
                             (a, c) => a + c.quantity,
                             0,
                           ) === 0 ? (
-                          <div className="w-element c18gl1a0 c5kmamr ckuxw8l c142tzk3    c1hsujpy cao8p9j">
+                          <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium bg-danger-soft text-danger border-danger/25">
                             Não
                           </div>
                         ) : (
-                          <div className="w-element c18gl1a0 c1d45xtz c1pg04ir c142tzk3    c1hsujpy cao8p9j">
+                          <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium bg-warning-soft text-warning border-warning/25">
                             Parcialmente
                           </div>
                         )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                <tr className="w-element"></tr>
-              </tbody>
-              <tfoot className="w-element cmd2wlk">
-                <tr className="w-element cwxgsz">
-                  <td className="w-element" colSpan={7}>
-                    <div className="w-element w-tfoot">
-                      <span className="w-element w-foot c1uwkgym c1yzk093 cnrqzf6 c1pro9vx">
-                        Mostrando {1 + 20 * pageHeader.current_page!} a{" "}
-                        {20 * pageHeader.current_page! + pageHeader.page_size!}{" "}
-                        de {pageHeader.total_elements} resultados
-                      </span>
-                      <div className="w-element cxfmyo2 c13mh5yu c1tvv68f c1uwkgym c1yzk093 cwl5cql">
-                        <Pagination
-                          currentPage={pageHeader.current_page!}
-                          totalPages={pageHeader.total_pages!}
-                          pagination={pagination}
-                          setPagination={handlePagination}
-                        />
-                      </div>
-                      <div className="w-element cxfmyo2 cu8nwni c1fjl8rj c12v67xp c1uwkgym c1yzk093">
-                        <button
-                          type="button"
-                          className="w-element w-icon c1p2fx3l"
-                          onClick={handleDelete}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="w-element c10v9x cjbuava ckrawjt c16qm41d lucide lucide-square-x-icon lucide-square-x"
-                          >
-                            <rect
-                              width="18"
-                              height="18"
-                              x="3"
-                              y="3"
-                              rx="2"
-                              ry="2"
-                              className="w-element"
-                            ></rect>
-                            <path d="m15 9-6 6" className="w-element"></path>
-                            <path d="m9 9 6 6" className="w-element"></path>
-                          </svg>
-                        </button>
-                      </div>
                     </div>
                   </td>
                 </tr>
-              </tfoot>
-            </table>
-          )}
-        </div>
+              ))
+            )}
+            <tr></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+      <div className="flex items-center justify-between border-t border-border px-5 py-3 text-xs text-muted-foreground">
+        <span>
+          {`Mostrando ${1 + 20 * pageHeader.current_page!} a ${20 * pageHeader.current_page! + pageHeader.page_size!} de ${pageHeader.total_elements} resultados`}
+        </span>
+        <Pagination
+          currentPage={pageHeader.current_page!}
+          totalPages={pageHeader.total_pages!}
+          pagination={pagination}
+          setPagination={handlePagination}
+        />
+      </div>
+    </section>
   );
 };
 

@@ -1,6 +1,6 @@
 import { AxiosResponse } from "axios";
 import { UUIDTypes } from "uuid";
-import RequestQuoteDTO from "../types/quotes/request-quote.dto";
+import RequestQuotationItemDTO from "../types/quotes/request-quotation-item.dto";
 import ResponseQuoteDTO from "../types/quotes/response-quote.dto";
 import SimpleResponseQuoteDTO from "../types/quotes/simple-response-quote.dto";
 import Api from "./api";
@@ -17,12 +17,11 @@ const QuotesService = {
   },
 
   async createQuote(
-    data: RequestQuoteDTO[],
-  ): Promise<AxiosResponse<ResponseQuoteDTO[], RequestQuoteDTO[]>> {
+    data: RequestQuotationItemDTO[],
+  ): Promise<AxiosResponse<ResponseQuoteDTO[], RequestQuotationItemDTO[]>> {
     const response = await Api.post("/api/v1/quotes", data);
     return response;
   },
-  
 };
 
 export default QuotesService;

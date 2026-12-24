@@ -16,10 +16,9 @@ const RolesService = {
   },
 
   async updateRole(
-    id: UUIDTypes,
-    data: RequestRoleDTO,
-  ): Promise<AxiosResponse<ResponseRoleDTO, RequestRoleDTO>> {
-    const response = Api.put("/api/v1/roles/" + id, data);
+    data: RequestRoleDTO[],
+  ): Promise<AxiosResponse<ResponseRoleDTO, RequestRoleDTO[]>> {
+    const response = Api.put("/api/v1/roles", data);
     return response;
   },
 };

@@ -1,15 +1,13 @@
 import { UUIDTypes } from "uuid";
-import ResponseProductMetricDTO from "../product_metrics/response-product-metric.dto";
-import SimpleResponseSuppliersDTO from "../suppliers/simple-response-supplier.dto";
 import ResponseUserDTO from "../users/response-user.dto";
+import ResponseQuotationItemDTO from "./response-quotation-item.dto";
 
 interface ResponseQuoteDTO {
   id: UUIDTypes;
-  productMetric: ResponseProductMetricDTO;
   user: ResponseUserDTO;
-  suppliers: SimpleResponseSuppliersDTO;
-  quantity: number;
+  code: string;
   createdAt: Date;
+  items: ResponseQuotationItemDTO[];
 }
 
 export default ResponseQuoteDTO;

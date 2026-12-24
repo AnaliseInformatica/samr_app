@@ -7,6 +7,8 @@ import { updateElectronApp } from "update-electron-app";
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
 
+const DEFAULT_API_URL = "https://api.samr.oigera.com.br";
+
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (require("electron-squirrel-startup")) {
   app.quit();
@@ -31,6 +33,9 @@ const createWindow = (): void => {
 
   // Load the index.html of the app.
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
+
+  // Open the DevTools.
+  // mainWindow.webContents.openDevTools();
 };
 
 // This method will be called when Electron has finished
@@ -59,6 +64,10 @@ app.on("activate", () => {
 // code. You can also put them in separate files and import them here.
 
 const store = new Store();
+
+ipcMain.handle("config:get-api-url", () => {
+  return store.get("apiUrl", DEFAULT_API_URL);
+});
 
 ipcMain.handle("auth:get-token", async () => {
   return store.get("accessToken");

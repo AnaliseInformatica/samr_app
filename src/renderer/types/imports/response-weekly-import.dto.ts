@@ -1,9 +1,9 @@
 import ResponseProductDTO from "../products/response-product.dto";
-import SimpleResponseQuoteDTO from "../quotes/simple-response-quote.dto";
+import SimpleResponseQuotationItemDTO from "../quotes/simple-response-quotation-item.dto";
 
 interface ResponseWeeklyImportDTO {
   product: ResponseProductDTO;
-  quotes: SimpleResponseQuoteDTO[];
+  quotes: SimpleResponseQuotationItemDTO[];
 }
 
 export default ResponseWeeklyImportDTO;

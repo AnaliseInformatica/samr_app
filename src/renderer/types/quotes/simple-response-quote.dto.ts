@@ -2,9 +2,8 @@ import { UUIDTypes } from "uuid";
 
 interface SimpleResponseQuoteDTO {
   id: UUIDTypes;
-  productMetric: UUIDTypes;
   user: UUIDTypes;
-  quantity: number;
+  code: string;
   createdAt: Date;
 }
 

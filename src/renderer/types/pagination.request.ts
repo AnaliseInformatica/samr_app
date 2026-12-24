@@ -8,7 +8,9 @@ interface PaginationRequest {
 
 export function pageToString(pagination: PaginationRequest): string {
   return Object.entries(pagination)
-    .filter(([_, value]) => value)
+    .filter(
+      ([, value]) => value !== undefined && value !== null && value !== "",
+    )
     .flatMap(([key, value]) =>
       typeof value === "object"
         ? Object.entries(value).map(([k, v]) => `${k}=${v}`)

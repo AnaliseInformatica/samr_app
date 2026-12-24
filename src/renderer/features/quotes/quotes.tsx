@@ -1,13 +1,19 @@
+import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
-import Sidebar from "../sidebar";
+import { useNavbarContext } from "../../navbar";
 
 const Quotes: React.FC = () => {
-  return (
-    <div className="w-element w-body c1xwlf40">
-      <Sidebar />
-      <Outlet />
-    </div>
+  const { setProps } = useNavbarContext();
+
+  useEffect(
+    () =>
+      setProps(() => ({
+        title: "Cotações",
+      })),
+    [setProps],
   );
+
+  return <Outlet />;
 };
 
 export default Quotes;

@@ -1,5 +1,6 @@
 interface RequestRoleDTO {
-  permissionsIds: string[];
+  role: string;
+  permissionIds: string[];
 }
 
 export default RequestRoleDTO;
